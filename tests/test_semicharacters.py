@@ -94,6 +94,7 @@ def test_sylow_intersection_certificates():
     assert sc["GL3_F2_l2"]["sylow_count"] == 21
     assert sc["GL3_F2_l2"]["inter_size_hist"] == {"1": 84, "2": 84, "4": 42}
     assert sc["GL3_F2_l2"]["nontrivial_inter_central"] is False
+    assert sc["GL3_F2_l2"]["nontrivial_inter_all_noncentral_both"] is True
     assert sc["GL3_F2_l3"]["sylow_count"] == 28
     assert sc["GL3_F2_l3"]["common_inter_order"] == 1
     assert sc["GL3_F2_l7"]["sylow_count"] == 8

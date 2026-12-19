@@ -81,13 +81,42 @@ def main():
         "USp4_F3_l3": lcs["USp4_F3"]["nilpotency_class"],
         "USp4_F4_l2": lcs["USp4_F4"]["nilpotency_class"],
     }
+    expected_labels = [
+        "$D_8$, $l=2$",
+        "$Q_8$, $l=2$",
+        "$C_4 * Q_8$, $l=2$",
+        "$2_{+}^{1+4}$, $l=2$",
+        "$2_{-}^{1+4}$, $l=2$",
+        "Non-split order $64$, $l=2$",
+        "$3_{+}^{1+2}$, $l=3$",
+        "$3_{-}^{1+2}$, $l=3$",
+        "$C_4 * 2_{+}^{1+4}$, $l=2$",
+        "$3_{+}^{1+4}$, $l=3$",
+        "$3_{-}^{1+4}$, $l=3$",
+        r"$(\ZZ/4\ZZ)^4 \times_B \ZZ/2\ZZ$, $l=2$",
+        r"$(\ZZ/4\ZZ)^4 \times_B \ZZ/4\ZZ$, $l=2$",
+        r"$(\ZZ/4\ZZ)^4 \times_{B_{\mathrm{symp}}} \ZZ/4\ZZ$, $l=2$",
+        r"$U(4,\Ftwo)$, $l=2$ ($p<n$, class $3$)",
+        r"$U(\mathrm{Sp}_4,\mathbb{F}_3)$, $l=3$ (class $3$)",
+        r"$U(\mathrm{Sp}_4,\mathbb{F}_4)$, $l=2$ (class $2$)",
+        r"$C_2 \wr C_4$, $l=2$",
+        r"$C_3 \wr C_3$, $l=3$",
+        r"$\mathrm{GL}_3(\Ftwo)$, $l=2$",
+        r"$\mathrm{GL}_3(\Ftwo)$, $l=3$",
+        r"$\mathrm{GL}_3(\Ftwo)$, $l=7$",
+        r"$\mathrm{SL}_2(\mathbb{F}_5)$, $l=2$",
+        r"$\mathrm{SL}_2(\mathbb{F}_7)$, $l=2$",
+        r"$\mathrm{SL}_2(\mathbb{F}_8)$, $l=2$",
+    ]
+    assert len(expected_labels) == len(key_order)
     m_snf = re.search(r"\\label\{tab:snf\}.*?\\midrule(.*?)\\bottomrule", tex, re.S)
     assert m_snf, "tab:snf not found"
     rows = [ln.strip() for ln in m_snf.group(1).strip().splitlines() if ln.strip().endswith(r"\\")]
     assert len(rows) == len(key_order), f"Expected {len(key_order)} SNF rows, got {len(rows)}"
-    for key, row in zip(key_order, rows):
+    for key, exp_lbl, row in zip(key_order, expected_labels, rows):
         cells = [c.strip() for c in row[:-2].split("&")]
         assert len(cells) == 5, f"Bad row {row}"
+        assert cells[0] == exp_lbl, f"{key}: label mismatch {cells[0]!r} vs {exp_lbl!r}"
         rec = st[key]
         gl = rec.get("g_l", rec.get("group_order"))
         hl = rec.get("semichar_l_order", rec.get("semichar_order"))
@@ -138,10 +167,12 @@ def main():
             for a in [t.strip() for t in ax.split(",")]:
                 assert a in allowed_axioms, f"Disallowed axiom {a} in {d}"
 
-    # 3. Check pinned requirements.txt parity
+    # 3. Check pinned requirements.txt parity (bidirectional)
     reqs = [ln.strip() for ln in open("requirements.txt", "r", encoding="utf-8") if ln.strip()]
-    for r in reqs:
-        assert f"\\texttt{{{r}}}" in tex, f"Missing pinned requirement {r} in Appendix A"
+    m_req = re.search(r"\\texttt\{requirements\.txt\}:\s*([^)]+)\)", tex)
+    assert m_req, "requirements.txt list not found in Appendix A"
+    tex_reqs = re.findall(r"\\texttt\{([^}]+)\}", m_req.group(1))
+    assert tex_reqs == reqs, f"Bidirectional requirements mismatch: {tex_reqs} vs {reqs}"
 
     print(f"TEX_PARITY_OK ({len(rows)} SNF rows, {len(lean_rows)}/{thm_count} Lean decls, {no_ax_count} axiom-free)")
 

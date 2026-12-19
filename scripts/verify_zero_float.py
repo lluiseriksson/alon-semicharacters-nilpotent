@@ -651,6 +651,7 @@ def sylow_intersection_stats(elems, mul, inv, e, l):
     n_syl = len(syl_list)
     hist = {}
     nontrivial_all_central = True
+    nontrivial_all_noncentral_both = True
     common_inter = None
     uniform_inter = True
     for i in range(n_syl):
@@ -663,10 +664,12 @@ def sylow_intersection_stats(elems, mul, inv, e, l):
             elif inter != common_inter:
                 uniform_inter = False
             if k > 1:
-                for x in inter:
-                    for y in syl_list[i]:
-                        if mul(x, y) != mul(y, x):
-                            nontrivial_all_central = False
+                c_i = all(mul(x, y) == mul(y, x) for x in inter for y in syl_list[i])
+                c_j = all(mul(x, y) == mul(y, x) for x in inter for y in syl_list[j])
+                if not (c_i and c_j):
+                    nontrivial_all_central = False
+                if c_i or c_j:
+                    nontrivial_all_noncentral_both = False
     return {
         "l": l,
         "group_order": len(elems),
@@ -677,6 +680,7 @@ def sylow_intersection_stats(elems, mul, inv, e, l):
         "uniform_intersection": uniform_inter,
         "common_inter_order": len(common_inter) if uniform_inter and common_inter is not None else None,
         "nontrivial_inter_central": nontrivial_all_central,
+        "nontrivial_inter_all_noncentral_both": nontrivial_all_noncentral_both,
     }
 
 
