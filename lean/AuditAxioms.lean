@@ -14,8 +14,11 @@ import AlonSemicharacters
 #print axioms AlonSemicharacters.Class2Grp.comm_npow_left
 #print axioms AlonSemicharacters.Class2Grp.comm_npow_right
 #print axioms AlonSemicharacters.Class2Grp.isCocycleSemichar_isSemichar
+#print axioms AlonSemicharacters.Class2Grp.isCocycleSemichar_zero
 #print axioms AlonSemicharacters.Class2Grp.isCocycleSemichar_add
+#print axioms AlonSemicharacters.Class2Grp.isCocycleSemichar_neg
 #print axioms AlonSemicharacters.Class2Grp.cocycle_lambda_eq_on_comm
+#print axioms AlonSemicharacters.Class2Grp.cocycle_lambda_eq_on_derived
 #print axioms AlonSemicharacters.Class2Grp.baer_compat
 #print axioms AlonSemicharacters.Class2Grp.baer_id_left
 #print axioms AlonSemicharacters.Class2Grp.baer_id_right
@@ -39,4 +42,6 @@ import AlonSemicharacters
 #print axioms AlonSemicharacters.extraspecial_order_exact
 #print axioms AlonSemicharacters.sylow_ti_divisibility
 #print axioms AlonSemicharacters.sylow_central_index_formula
+#print axioms AlonSemicharacters.sylow_exact_gluing_divides
+#print axioms AlonSemicharacters.d8_isCocycleSemichar_nontrivial
 #print axioms AlonSemicharacters.census_divisibility_cert

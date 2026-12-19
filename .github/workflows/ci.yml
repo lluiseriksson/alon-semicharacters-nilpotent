@@ -13,17 +13,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Python dependencies
-        run: pip install sympy mpmath pytest
+      - name: Install pinned Python dependencies
+        run: pip install -r requirements.txt
       - name: AST zero-float check
         run: python3 scripts/check_zero_float.py scripts/verify_zero_float.py
       - name: Exact zero-float certificate verification
         run: python3 scripts/verify_zero_float.py
-      - name: 50-digit mpmath check
+      - name: 50-digit mpmath floating-point check
         run: python3 scripts/hp_check.py
       - name: pytest -W error
         run: pytest -W error -v
-      - name: TeX parity check
+      - name: TeX and Lean axiom parity check
         run: python3 scripts/check_tex_parity.py
       - name: Verify SHA256SUMS
         run: sha256sum -c SHA256SUMS
@@ -36,9 +36,10 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
-      - name: Build Pure-Init Lean 4.36.0 and audit axioms
+      - name: Build Pure-Init Lean 4.36.0, verify audit output, and run leanchecker
         working-directory: lean
         run: |
           lake build
-          lake env lean AuditAxioms.lean
+          lake env lean AuditAxioms.lean > /tmp/audit_output.txt 2>&1
+          diff -u audit_output.txt /tmp/audit_output.txt
           lake env leanchecker --fresh AlonSemicharacters

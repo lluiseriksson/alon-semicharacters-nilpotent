@@ -16,6 +16,7 @@
   citecolor=blue,
   urlcolor=blue
 }
+\emergencystretch=1.5em
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -24,7 +25,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition}{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\Hom}{\operatorname{Hom}}
@@ -46,42 +47,49 @@
 \begin{document}
 
 \begin{abstract}
-A \emph{linear semicharacter} of a finite group $G$ is a function $f : G \to \Cstar$ satisfying $f(ab) = f(a)f(b)$ for all commuting elements $a, b \in G$. Under pointwise multiplication, these functions form a finite abelian group $\widehat{G}$. Gil Alon (2015, arXiv:1112.6125) conjectured that $|G|$ divides $|\widehat{G}|$ for every finite group $G$, proving the claim for symmetric groups, alternating groups, $\mathrm{GL}(2,q)$, and upper unitriangular groups $U(n,\Fq)$ with $\operatorname{char}(\Fq) \ge n$, and verifying it computationally for all groups of order at most $255$.
+A \emph{linear semicharacter} of a finite group $G$ is a function $f : G \to \Cstar$ satisfying $f(ab) = f(a)f(b)$ for all commuting elements $a, b \in G$. Under pointwise multiplication, these functions form a finite abelian group $\widehat{G}$. Gil Alon (2015, arXiv:1112.6125v4) conjectured that $|G|$ divides $|\widehat{G}|$ for every finite group $G$, proving the claim for symmetric groups, alternating groups, $\mathrm{GL}(2,q)$, and upper unitriangular groups $U(n,\Fq)$ with $\operatorname{char}(\Fq) \ge n$, and verifying it computationally for all $7012$ groups of order at most $255$.
 
-We establish four structural theorems resolving Alon's conjecture for broad infinite families beyond those results:
-(1) For every finite group $G$ of nilpotency class at most $2$ (of arbitrary order, even or odd, split or non-split), we construct an explicit subgroup $H(G) \le \widehat{G}$ fitting into a short exact sequence $1 \to \Hom(G/G', \Cstar) \to H(G) \to \Hom(G', \Cstar) \to 1$, proving $|H(G)| = |G|$ and hence $|G| \mid |\widehat{G}|$.
-(2) For every finite group $G$ of odd order and nilpotency class at most $2$, the Baer circle operation $g \circ h = gh[h,g]^{(|G|+1)/2}$ defines a finite abelian group $(G,\circ)$ of order $|G|$ agreeing with $G$ on commuting pairs, so $\Hom((G,\circ), \Cstar) \hookrightarrow \widehat{G}$; more generally, invoking the classical Lazard Lie ring correspondence, for every prime $p$ and every finite $p$-group $G$ of nilpotency class $c < p$, the truncated Baker-Campbell-Hausdorff reduction shows that the additive group $(G,+)$ agrees with $G$ on all commuting pairs, yielding $\Hom((G,+), \Cstar) \hookrightarrow \widehat{G}$ and $|G| \mid |\widehat{G}|$.
-(3) Using an elementary symplectic additivity rigidity lemma, we prove that the divisibility bound in (1) is sharp on every extraspecial $p$-group $G$ of rank $m \ge 2$ (order $p^{2m+1}$), for every prime $p$ (including $p = 2$) and both isomorphism types $p_{+}^{1+2m}$ and $p_{-}^{1+2m}$, obtaining the exact equality $|\widehat{G}| = |G| = p^{2m+1}$ and exact abelian group structures $\widehat{2_{\pm}^{1+2m}} \cong (\ZZ/2\ZZ)^{2m+1}$, $\widehat{p_{+}^{1+2m}} \cong (\ZZ/p\ZZ)^{2m+1}$, and $\widehat{p_{-}^{1+2m}} \cong (\ZZ/p\ZZ)^{2m-1} \times (\ZZ/p^{2}\ZZ)$ for odd $p$.
-(4) For any finite group $G$ and prime $l \mid |G|$ with Sylow $l$-subgroup $S$ satisfying $\cl(S) \le 2$ or $\cl(S) < l$ and $n_l = |\Syl_l(G)|$, we prove that $|G|_l = |S|$ divides $|\widehat{G}[l^{\infty}]|$ when $n_l = 1$, and when $n_l \ge 2$ and all distinct Sylow $l$-subgroups intersect pairwise in a subgroup $K \le Z(S)$ (hence $K \trianglelefteq G$ and $K \le Z(S')$ for every $S' \in \Syl_l(G)$), we prove that $|S:K|^{n_l}$ divides $|\widehat{G}[l^{\infty}]|$; in particular, $|G|_l \mid |\widehat{G}|$ whenever $K = \{1\}$ (trivial-intersection Sylow $l$-subgroups) or $|S:K|^{n_l-1} \ge |K|$ (for instance, whenever $|K|^2 \le |S|$). Moreover, under the same intersection hypothesis with $n_l \ge 2$, if $\cl(S) < l$, or if $l = 2$, $\cl(S) \le 2$, and $K \cap S' = \{1\}$, then $|K| \cdot |S:K|^{n_l} = |S| \cdot |S:K|^{n_l-1}$ divides $|\widehat{G}[l^{\infty}]|$ unconditionally.
+We present four structural theorems addressing Alon's conjecture and explicitly clarify their relationship to prior work of Okay (2015), Delfosse et al.\ (2017), and Okay--Sheinbaum (2021):
+(1) For every finite group $G$ of nilpotency class at most $2$ (of arbitrary order, even or odd, regardless of whether chosen lifts of cyclic generators of $G/Z(G)$ have trivial power carries $x_i^{m_i} = 1$ in $Z(G)$), we construct explicitly via a normal-form cocycle formula the subgroup $H(G) := \{f : G \to \Cstar : \exists\,\lambda \in \Hom(G', \Cstar),\; \forall g, h \in G,\; f(gh) = f(g)f(h)\lambda([g,h])\} \le \widehat{G}$, show that it fits into a short exact sequence $1 \to \Hom(G/G', \Cstar) \to H(G) \to \Hom(G', \Cstar) \to 1$, prove $f|_{G'} = \Psi(f)^2$, and identify $H(G)$ with the character group of Okay's abelianization $D_2(G)^{\mathrm{ab}}$; hence $|H(G)| = |G|$ and $|G| \mid |\widehat{G}|$.
+(2) For every finite group $G$ of odd order and nilpotency class at most $2$, the classical Baer circle operation $g \circ h = gh[h,g]^{(|G|+1)/2}$ defines a finite abelian group $(G,\circ)$ of order $|G|$ agreeing with $G$ on commuting pairs, and we identify $\Hom((G,\circ), \Cstar) = H(G) \le \widehat{G}$. As a related extension to higher nilpotency classes for a fixed prime $p$, invoking the classical Lazard Lie ring correspondence for any finite $p$-group $G$ of nilpotency class $c < p$ (including $c \le 1$), the truncated Baker-Campbell-Hausdorff reduction shows that the additive group $(G,+)$ agrees with $G$ on all commuting pairs, yielding $\Hom((G,+), \Cstar) \hookrightarrow \widehat{G}$ and $|G| \mid |\widehat{G}|$.
+(3) Giving an elementary defect proof of symplectic additivity rigidity (related to results of Delfosse et al.\ and Okay--Sheinbaum), we determine the exact group structure of $\widehat{G}$ for every extraspecial $p$-group $G$ of rank $m \ge 2$ (order $p^{2m+1}$) and every prime $p$: writing $Z(G) = \langle z \rangle$, for $p = 2$ and both types $2_{\pm}^{1+2m}$ (in the bilinear-cocycle model $G = V \times \Ftwo$ with $V = G/Z(G)$), every $f \in \widehat{G}$ is trivial on $Z(G)$ and has the unique form $f(u,a) = (-1)^{\ell(u) + d Q(u)}$ with $\ell \in \Hom(V, \Ftwo)$ and $d \in \Ftwo$ (where $(u,0)^2 = (0, Q(u))$, i.e.\ $g^2 = z^{Q(\bar{g})}$), giving $\widehat{G} \cong (\ZZ/2\ZZ)^{2m+1}$; for odd $p$, $\widehat{p_{+}^{1+2m}} \cong (\ZZ/p\ZZ)^{2m+1}$ (exponent $p$) and $\widehat{p_{-}^{1+2m}} \cong (\ZZ/p\ZZ)^{2m-1} \times (\ZZ/p^2\ZZ)$ (exponent $p^2$). In all cases $|\widehat{G}| = |G| = p^{2m+1}$, matching Okay's isomorphism $N_2(G) \cong D_2(G)$. At rank $m = 1$, a uniform analytical proof shows that every extraspecial group of order $p^3$ satisfies $|\widehat{G}| = p^{p+2} > p^3$, with structure $(\ZZ/p\ZZ)^{p+2}$ for exponent $p$ and $(\ZZ/p\ZZ)^p \times (\ZZ/p^2\ZZ)$ for exponent $p^2$ (covering $D_8$, $Q_8$, and all odd primes $p$).
+(4) For any finite group $G$ and prime $l \mid |G|$ with $S \in \Syl_l(G)$ and $N_l(G) = |\Syl_l(G)|$, suppose that $\exists\,K \le Z(S)$ such that $\forall\,L_1, L_2 \in \Syl_l(G)$, $L_1 \neq L_2 \implies L_1 \cap L_2 = K$ (vacuously when $N_l(G) = 1$). Letting $I := \operatorname{im}(\widehat{L} \to \widehat{K})$ (independent of $L \in \Syl_l(G)$), $h := |\widehat{S}|$, and $r := |I|$, localization and gluing give the exact formula $|\widehat{G}[l^{\infty}]| = r(h/r)^{N_l(G)} = h(h/r)^{N_l(G)-1}$. Consequently, whenever $|S| \mid |\widehat{S}|$ (in particular, whenever $\cl(S) \le 2$ by Theorem~\ref{thm:class2} or $\cl(S) < l$ by Theorem~\ref{thm:baer-lazard}(b)), we obtain the unconditional divisibility $|S|\,|S:K|^{N_l(G)-1} \mid |\widehat{G}[l^{\infty}]|$, and hence $|G|_l \mid |\widehat{G}|$.
 
-We explicitly separate our analytical proofs from computational checks: Theorems 1.1, 1.2(a), 1.3, and 1.4 are proved analytically without external citations; Theorem 1.2(b) cites the classical Lazard correspondence and proves the commuting-pair reduction analytically; exact finite certificates (25 Smith normal form computations, exhaustive cocycle checks, and 50-digit complex evaluations) are verified by zero-float Python scripts; and 40 core algebraic identities and finite-group certificates are checked in Pure-Init Lean 4.36.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{-DwarningAsError=true}, \texttt{leanchecker --fresh}) using only subsets of $\{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$.
+The class-two, Baer, symplectic rigidity, extraspecial (all ranks $m \ge 1$), and Sylow counting arguments are proved directly using standard finite-group and abelian-group results; Theorem~\ref{thm:baer-lazard}(b) invokes the classical Lazard correspondence, and standard classifications (Baer, Gorenstein) and prior-art connections (Okay, Delfosse et al., Okay--Sheinbaum) are cited explicitly. Exact zero-float Python calculations (\texttt{AST=(0,0,0)}) verify 25 Smith normal form certificates, lower central series orders, Sylow intersection distributions, and specified finite cocycle/Baer/quadruple checks; a separate 50-digit \texttt{mpmath} floating-point script provides numerical consistency checks (threshold $10^{-45}$, observed max residual below $2.5 \times 10^{-50}$). Lean~4.36.0 (Pure-Init, \texttt{-DwarningAsError=true}, \texttt{leanchecker --fresh}) verifies 45 selected algebraic declarations (including a corrected derived-subgroup cocycle predicate \texttt{InDerived}) and finite predicates using only subsets of $\{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$, with exact scope documented in Section~\ref{sec:comp}.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}
 
-Throughout this paper, all groups are finite. Given a group $G$, we write $Z(G)$ for its center, $G' = [G,G]$ for its derived subgroup, $[g,h] = g^{-1}h^{-1}gh$ for the commutator of $g, h \in G$, and $\cl(G)$ for its nilpotency class when $G$ is nilpotent. For a prime $l$ and positive integer $n$, let $n_l$ denote the largest power of $l$ dividing $n$, let $G[l^{\infty}]$ denote the set of elements of $G$ of $l$-power order, and let $\Syl_l(G)$ denote the set of Sylow $l$-subgroups of $G$ with $n_l(G) = |\Syl_l(G)|$.
+Throughout this paper, all source groups under consideration are finite unless explicitly indicated (target groups such as $\Cstar$, its torsion subgroup $\mu_{\infty} \cong \mathbb{Q}/\ZZ$, and general additive abelian groups $A$ need not be finite). For an additive abelian group $A$ and integer $n \ge 1$, write $A[n] := \{a \in A : na = 0\}$. Given a group $G$, we write $Z(G)$ for its center, $G' = [G,G]$ for its derived subgroup, $[g,h] = g^{-1}h^{-1}gh$ for the commutator of $g, h \in G$, and $\cl(G)$ for its nilpotency class when $G$ is nilpotent (with the convention $\cl(\{1\}) = 0$). For a prime $l$ and positive integer $n$, let $v_l(n)$ be the $l$-adic valuation of $n$, let $n_l := l^{v_l(n)}$ denote the largest power of $l$ dividing $n$, let $G[l^{\infty}]$ denote the set of elements of $G$ of $l$-power order, and let $\Syl_l(G)$ denote the set of Sylow $l$-subgroups of $G$ with Sylow count $N_l(G) := |\Syl_l(G)|$. We reserve $\circ$ exclusively for the Baer circle operation and denote central products of groups by $*$.
 
 \begin{definition}
 A \emph{linear semicharacter} (briefly, a \emph{semicharacter}) of a finite group $G$ is a map $f : G \to \Cstar$ such that $f(ab) = f(a)f(b)$ for every pair of commuting elements $a, b \in G$. The set of all semicharacters of $G$, equipped with pointwise multiplication, is a finite abelian group denoted by $\widehat{G}$.
 \end{definition}
 
-Alon \cite{Alon2015} proved that $\widehat{G}$ is finite (its order divides $\prod_{g \in G} \ord(g)$), that $\widehat{G} \neq \{1\}$ whenever $G \neq \{1\}$ (using the existence of a cyclic Sylow subgroup in every finite simple group), and established the localization isomorphism
+In \cite{Alon2015} (arXiv:1112.6125v4; all section and lemma citations below refer to this arXiv version), Alon proved that $\widehat{G}$ is finite with $|\widehat{G}|$ dividing $\prod_{g \in G} \ord(g)$ (Lemma~2.3), that $\widehat{G} \neq \{1\}$ whenever $G \neq \{1\}$ using the existence of a cyclic Sylow subgroup in every finite simple group (Theorem~3.2), and established the localization isomorphism (Definition~2.5 and Lemma~2.6):
 \begin{equation}\label{eq:loc}
   \widehat{G}[l^{\infty}] \cong \widehat{G[l^{\infty}]},
 \end{equation}
-where $\widehat{A}$ for a nonempty subset $A \subseteq G$ denotes the group of maps $f : A \to \Cstar$ satisfying $f(ab) = f(a)f(b)$ whenever $a, b \in A$ commute. Based on theoretical results for $S_n$, $A_n$, $\mathrm{GL}(2,q)$, and $U(n,\Fq)$ with $\operatorname{char}(\Fq) \ge n$, together with a GAP computation over all $7012$ isomorphism types of groups of order at most $255$, Alon posed the following conjecture.
+where, for any nonempty subset $A \subseteq G$, $\widehat{A}$ denotes the group of maps $f : A \to \Cstar$ satisfying $f(ab) = f(a)f(b)$ whenever $a, b \in A$ commute and $ab \in A$. Based on theoretical proofs for symmetric groups $S_n$ (Theorem~4.2), alternating groups $A_n$ (Theorem~4.5), upper unitriangular groups $U(n,\Fq)$ with $q = p^e$ and $p \ge n$ (Theorem~5.3), and general linear groups $\mathrm{GL}(2,q)$ (Theorem~6.9), together with a GAP census over all $7012$ isomorphism types of groups of order at most $255$ (Section~7), Alon posed the following conjecture.
 
 \medskip
 \noindent\textbf{Conjecture (Alon \cite[Conjecture~1.1]{Alon2015}).}
 \emph{For every finite group $G$, $|\widehat{G}|$ is divisible by $|G|$.}
 \medskip
 
-Alon's paper did not settle the conjecture for nilpotent groups of class $2$, for $p$-groups of class less than $p$, for extraspecial groups of arbitrary rank, or for non-nilpotent groups with central-intersection Sylow subgroups. We resolve all four families completely and unconditionally.
+\noindent\textbf{Relationship to prior literature.}
+Alon's paper did not treat nilpotent groups of class $2$, $p$-groups of class less than $p$, extraspecial groups, or general central-intersection Sylow reductions. However, subsequent work in algebraic topology and quantum contextuality established key structural results directly bearing on semicharacters. Specifically, Okay \cite{Okay2015} (arXiv:1404.3781) studies the universal group
+\[
+  N_2(G) := \bigl\langle (g) : g \in G \;\big|\; (g)(h) = (gh) \text{ whenever } gh = hg \bigr\rangle
+\]
+(so $\widehat{G} = \Hom(N_2(G), \Cstar)$) and the subgroup $D_2(G) := \ker(G \times G \to G/G')$. Okay's Proposition~2.3 provides a surjection $N_2(G) \twoheadrightarrow D_2(G)$, $(g) \mapsto (g, g^{-1})$. For a group $G$ of nilpotency class at most $2$, one computes $D_2(G)' = \{(c,c) : c \in G'\}$ and $|D_2(G)| = |G|\,|G'|$, so $|D_2(G)^{\mathrm{ab}}| = |G|$; dualizing already yields $|G| \mid |\widehat{G}|$. Moreover, Okay's Theorem~3.8 and Section~4 extraspecial examples prove $N_2(G) \cong D_2(G)$ for extraspecial $p$-groups of rank $m \ge 2$, which immediately implies $|\widehat{G}| = |G|$. Similarly, for symplectic additivity rigidity (Lemma~\ref{lem:symp-rigid}), the odd-characteristic statement (including odd composite moduli) has a direct precedent in Delfosse et al.\ \cite[Lemma~1]{Delfosse2017}, and the dimensions and characteristic-$2$ quadratic extension follow from the cohomological computation of Okay and Sheinbaum \cite[Theorem~4.8 and Corollary~4.11]{OkaySheinbaum2021}.
 
-\begin{theorem}[Universal Class-2 Theorem]\label{thm:class2}
-Let $G$ be any finite group of nilpotency class at most $2$ (of arbitrary order, even or odd, split or non-split). Define
+The present paper develops explicit elementary constructions and refinements complementing those structural results: an explicit normal-form cocycle formula realizing $\Hom(D_2(G)^{\mathrm{ab}}, \Cstar)$ directly without quotient presentations (Theorem~\ref{thm:class2}), the explicit Baer/Lazard commuting-pair embeddings (Theorem~\ref{thm:baer-lazard}), an elementary self-contained defect proof of symplectic rigidity yielding exact abelian group structures and the unique characteristic-$2$ quadratic parametrization for all extraspecial groups of rank $m \ge 2$ alongside a uniform analytical classification for all rank-$1$ extraspecial groups of order $p^3$ (Theorem~\ref{thm:extraspecial}), and an exact unconditional Sylow gluing formula for groups with common central Sylow intersections (Theorem~\ref{thm:sylow}).
+
+\begin{theorem}[Explicit Class-2 Cocycle Realization]\label{thm:class2}
+Let $G$ be any finite group of nilpotency class at most $2$ (of arbitrary order, even or odd, and regardless of whether a chosen set of lifts of cyclic generators of $G/Z(G)$ has trivial power carries $x_i^{m_i} = 1$ in $Z(G)$). Define
 \[
   H(G) := \bigl\{ f : G \to \Cstar : \exists\,\lambda \in \Hom(G', \Cstar),\; \forall g, h \in G,\; f(gh) = f(g)f(h)\lambda([g,h]) \bigr\}.
 \]
@@ -89,57 +97,81 @@ Then $H(G)$ is a subgroup of $\widehat{G}$, and the map $\Psi : H(G) \to \Hom(G'
 \[
   1 \longrightarrow \Hom(G/G', \Cstar) \longrightarrow H(G) \xrightarrow{\;\Psi\;} \Hom(G', \Cstar) \longrightarrow 1.
 \]
-Consequently, $|H(G)| = |G/G'| \cdot |G'| = |G|$, and $|G|$ divides $|\widehat{G}|$.
+Moreover, every $f \in H(G)$ satisfies $f|_{G'} = \Psi(f)^2$, and $H(G)$ coincides with the dual $\Hom(D_2(G)^{\mathrm{ab}}, \Cstar)$ induced by Okay's surjection $N_2(G) \twoheadrightarrow D_2(G)$ \cite[Proposition~2.3]{Okay2015}. Consequently, $|H(G)| = |G/G'| \cdot |G'| = |G|$, and $|G|$ divides $|\widehat{G}|$.
 \end{theorem}
 
-The key obstacle in characteristic $2$ is the failure of divisibility by $2$ in $G'$, which prevents the naive Baer trick from working. Theorem~\ref{thm:class2} bypasses this obstruction uniformly for all groups of class at most $2$ by constructing $f$ with the factor $\tilde{\lambda}(z)^2 \tilde{\lambda}(B(u,u))^{-1}$ and absorbing the quotient-group carries $x_i^{m_i} \in Z(G)$ via divisible $m_i$-th roots in $\Cstar$. For odd-order class-$2$ groups and more generally for $p$-groups of class strictly less than $p$, an even stronger embedding holds.
+Note that when $G'$ has nontrivial $2$-torsion, squaring fails to be invertible on $G'$, which obstructs the classical Baer square-root construction (which requires halving the commutator exponent). Theorem~\ref{thm:class2} bypasses this obstruction uniformly for all groups of class at most $2$ by inserting the factor $\tilde{\lambda}(z)^2 \tilde{\lambda}(B(u,u))^{-1}$ and absorbing the cyclic-lift power carries $x_i^{m_i} \in Z(G)$ via divisible $m_i$-th roots in $\Cstar$. (Note that a literal splitting of the central extension $1 \to Z(G) \to G \to G/Z(G) \to 1$ in class $2$ would force $G$ to be abelian; the nontrivial distinction in our normal-form construction is whether lifts of cyclic generators of $G/Z(G)$ have trivial power carries $x_i^{m_i} = 1$ or arbitrary central carries $c_i = x_i^{m_i} \in Z(G)$.)
 
 \begin{theorem}[Baer Circle and Lazard Lie Ring Embeddings]\label{thm:baer-lazard}
 \leavevmode
 \begin{enumerate}
-\item[(a)] Let $G$ be any finite group of odd order and nilpotency class at most $2$, and set $s := (|G|+1)/2$. Then the Baer circle operation
+\item[(a)] Let $G$ be any finite group of odd order and nilpotency class at most $2$, and set $s := (|G|+1)/2$. Then the classical Baer circle operation \cite{Baer1938}
 \[
   g \circ h := gh[h,g]^s
 \]
-defines a finite abelian group $(G,\circ)$ on the underlying set of $G$, of order $|G|$, such that $g \circ h = gh$ whenever $gh = hg$. Consequently, $\Hom((G,\circ), \Cstar)$ embeds as a subgroup of $\widehat{G}$, and $|G|$ divides $|\widehat{G}|$.
-\item[(b)] Let $p$ be a prime and let $G$ be any finite $p$-group of nilpotency class $c < p$. By the Lazard Lie ring correspondence (for $2 \le c < p$; trivial for $c = 1$), there is a finite abelian $p$-group $(G,+)$ on the underlying set of $G$, of order $|G|$, such that $gh = g + h$ whenever $gh = hg$. Consequently, $\Hom((G,+), \Cstar)$ embeds as a subgroup of $\widehat{G}$, and $|G|$ divides $|\widehat{G}|$.
+defines a finite abelian group $(G,\circ)$ on the underlying set of $G$, of order $|G|$, such that $g \circ h = gh$ whenever $gh = hg$. Consequently, $\Hom((G,\circ), \Cstar)$ embeds as a subgroup of $\widehat{G}$; in fact, $\Hom((G,\circ), \Cstar) = H(G)$, giving a natural abelian realization of the subgroup from Theorem~\ref{thm:class2} and $|G| \mid |\widehat{G}|$.
+\item[(b)] Let $p$ be a prime and let $G$ be any finite $p$-group of nilpotency class $c < p$ (including the trivial group with $c = 0$). Invoking the classical Lazard Lie ring correspondence for $2 \le c < p$ (elementary for $c \le 1$), there is a finite abelian $p$-group $(G,+)$ on the underlying set of $G$, of order $|G|$, such that $gh = g + h$ whenever $gh = hg$. Consequently, $\Hom((G,+), \Cstar)$ embeds as a subgroup of $\widehat{G}$, and $|G|$ divides $|\widehat{G}|$.
 \end{enumerate}
 \end{theorem}
 
-A natural question raised by Theorem~\ref{thm:class2} is whether the lower bound $|\widehat{G}| \ge |G|$ is ever attained by non-abelian groups. Remarkably, equality holds for \emph{every} extraspecial group of rank $m \ge 2$ in every characteristic, exhibiting a sharp transition between rank $m = 1$ and rank $m \ge 2$.
+Part~(b) generalizes the odd-order class-$2$ embedding for individual $p$-groups to higher nilpotency classes $c < p$ (it does not contain multi-prime odd-order class-$2$ groups, which are handled by part~(a) and Theorem~\ref{thm:class2}).
 
-\begin{theorem}[Exact Rigidity of Extraspecial Groups]\label{thm:extraspecial}
-Let $p$ be any prime, let $m \ge 2$ be an integer, and let $G$ be an extraspecial $p$-group of order $p^{2m+1}$. Then $|\widehat{G}| = |G| = p^{2m+1}$. More precisely:
+Recall that a finite $p$-group $G$ is \emph{extraspecial} if $G' = Z(G) = \Phi(G)$ has order $p$ (equivalently, $|Z(G)| = p$ and $G/Z(G) \cong \Fp^{2m}$ for some integer $m \ge 1$, so $|G| = p^{2m+1}$). Let $z$ denote a fixed generator of $Z(G) \cong \ZZ/p\ZZ$. By the classical classification (e.g.\ \cite[Theorem~5.5.2]{Gorenstein1980}), for each $p$ and $m \ge 1$ there are exactly two isomorphism types, $p_{+}^{1+2m}$ and $p_{-}^{1+2m}$: for odd $p$, $p_{+}^{1+2m}$ has exponent $p$ and $p_{-}^{1+2m}$ has exponent $p^2$; for $p = 2$, $2_{+}^{1+2m}$ is the central product of $m$ copies of $D_8$ (Arf invariant $0$) and $2_{-}^{1+2m}$ is the central product of one $Q_8$ and $m-1$ copies of $D_8$ (Arf invariant $1$).
+
+\begin{theorem}[Exact Structure and Rigidity of Extraspecial Groups]\label{thm:extraspecial}
+Let $p$ be any prime, let $m \ge 2$ be an integer, and let $G$ be an extraspecial $p$-group of order $p^{2m+1}$ with $Z(G) = \langle z \rangle \cong \ZZ/p\ZZ$. Then $|\widehat{G}| = |G| = p^{2m+1}$ (matching \cite[Theorem~3.8 and Section~4]{Okay2015}). More precisely:
 \begin{enumerate}
-\item[(a)] If $p = 2$, then for both isomorphism types $G \cong 2_{+}^{1+2m}$ and $G \cong 2_{-}^{1+2m}$, every semicharacter $f \in \widehat{G}$ is trivial on $Z(G)$ and has the unique form $f(u,a) = (-1)^{\ell(u) + d Q(u)}$ with $\ell \in \Hom(G/Z(G), \Ftwo)$ and $d \in \Ftwo$, where $Q : G/Z(G) \to \Ftwo$ is the quadratic form defined by $g^2 = z^{Q(\bar{g})}$. Hence $\widehat{G} \cong (\ZZ/2\ZZ)^{2m+1}$.
+\item[(a)] If $p = 2$, then for both isomorphism types $G \cong 2_{+}^{1+2m}$ and $G \cong 2_{-}^{1+2m}$, using the explicit bilinear-cocycle model $G = V \times \Ftwo$ of Section~\ref{sec:extraspecial} with $V = G/Z(G) \cong \Ftwo^{2m}$, every semicharacter $f \in \widehat{G}$ is trivial on $Z(G)$ and has the unique form
+\[
+  f(u,a) = (-1)^{\ell(u) + d Q(u)}
+\]
+with $\ell \in \Hom(V, \Ftwo)$ and $d \in \Ftwo$, where $Q : V \to \Ftwo$ is the quadratic form defined by $(u,0)^2 = (0, Q(u))$ (equivalently, $g^2 = z^{Q(\bar{g})}$). Hence $\widehat{G} \cong (\ZZ/2\ZZ)^{2m+1}$.
 \item[(b)] If $p$ is odd and $G \cong p_{+}^{1+2m}$ (exponent $p$), then $\widehat{G} = \Hom((G,\circ), \Cstar) \cong (\ZZ/p\ZZ)^{2m+1}$.
 \item[(c)] If $p$ is odd and $G \cong p_{-}^{1+2m}$ (exponent $p^2$), then $\widehat{G} = \Hom((G,\circ), \Cstar) \cong (\ZZ/p\ZZ)^{2m-1} \times (\ZZ/p^2\ZZ)$.
 \end{enumerate}
-By contrast, when $m = 1$ we have $|\widehat{D_8}| = |\widehat{Q_8}| = 16 = 2|G|$ (with structure $(\ZZ/2\ZZ)^2 \times \ZZ/4\ZZ$), $|\widehat{p_{+}^{1+2}}| = p^{p+2} > p^3 = |G|$ for every odd prime $p$ (with structure $(\ZZ/p\ZZ)^{p+2}$), and $|\widehat{3_{-}^{1+2}}| = 243 = 9|G|$ (with structure $(\ZZ/3\ZZ)^3 \times \ZZ/9\ZZ$).
+By contrast, when $m = 1$, every extraspecial group $G$ of order $p^3$ (for every prime $p$, including $p = 2$) satisfies $|\widehat{G}| = p^{p+2} > p^3 = |G|$, with exact abelian group structure:
+\[
+  \widehat{G} \cong
+  \begin{cases}
+    (\ZZ/p\ZZ)^{p+2} & \text{if } \exp(G) = p \quad (G \cong p_{+}^{1+2},\; p \text{ odd}), \\
+    (\ZZ/p\ZZ)^p \times (\ZZ/p^2\ZZ) & \text{if } \exp(G) = p^2 \quad (G \cong D_8, Q_8, \text{ or } p_{-}^{1+2},\; p \text{ odd}).
+  \end{cases}
+\]
 \end{theorem}
 
-Finally, combining Theorems~\ref{thm:class2} and \ref{thm:baer-lazard} with Alon's localization principle~\eqref{eq:loc} yields divisibility of the $l$-part of $|\widehat{G}|$ for non-nilpotent groups whose Sylow $l$-subgroups intersect centrally.
+Finally, combining localization~\eqref{eq:loc} with Sylow conjugacy inside the subgroup generated by all Sylow $l$-subgroups yields an exact counting formula and unconditional divisibility under the common-central-intersection hypothesis (with no auxiliary restriction on $K \cap [S,S]$, the size of $|K|$, or the parity of $l$).
 
-\begin{theorem}[Central-Intersection and TI Sylow $l$-Part Theorem]\label{thm:sylow}
-Let $G$ be a finite group, let $l$ be a prime dividing $|G|$, let $S \in \Syl_l(G)$, and set $n_l = |\Syl_l(G)|$. Suppose that either $\cl(S) \le 2$ or $\cl(S) < l$.
+\begin{theorem}[Exact Central-Intersection Sylow $l$-Part Theorem]\label{thm:sylow}
+Let $G$ be a finite group, let $l$ be a prime dividing $|G|$, let $S \in \Syl_l(G)$, and set $n := N_l(G) = |\Syl_l(G)|$. Suppose there exists a subgroup $K \le Z(S)$ such that for all distinct $L_1, L_2 \in \Syl_l(G)$,
+\begin{equation}\label{eq:common-K}
+  L_1 \cap L_2 = K
+\end{equation}
+(this holds vacuously when $n = 1$, for any $K \le Z(S)$). Then:
 \begin{enumerate}
-\item[(a)] If $n_l = 1$, then $|G|_l = |S|$ divides $|\widehat{G}[l^{\infty}]|$. If $n_l \ge 2$ and there exists a subgroup $K \le G$ such that $S_1 \cap S_2 = K$ for all distinct $S_1, S_2 \in \Syl_l(G)$ and $K \le Z(S)$ (hence $K \trianglelefteq G$ and $K \le Z(S')$ for every $S' \in \Syl_l(G)$), then $|S:K|^{n_l}$ divides $|\widehat{G}[l^{\infty}]|$. In particular, $|G|_l$ divides $|\widehat{G}|$ whenever $K = \{1\}$ (trivial-intersection Sylow $l$-subgroups) or $|S:K|^{n_l - 1} \ge |K|$ (for instance, whenever $|K|^2 \le |S|$).
-\item[(b)] Under the same intersection hypothesis with $n_l \ge 2$, if moreover $\cl(S) < l$ (which includes all odd primes $l$ with $\cl(S) \le 2$), or if $l = 2$, $\cl(S) \le 2$, and $K \cap S' = \{1\}$, then $|K| \cdot |S:K|^{n_l} = |S| \cdot |S:K|^{n_l - 1}$ divides $|\widehat{G}[l^{\infty}]|$ unconditionally.
+\item[(a)] Every $L \in \Syl_l(G)$ contains $K$ centrally, and the restriction image $I := \operatorname{im}(\operatorname{res}_{L \to K} : \widehat{L} \to \widehat{K}) \le \widehat{K}$ is independent of $L$. Setting $h := |\widehat{S}|$ and $r := |I|$, we have the exact cardinality formula
+\[
+  |\widehat{G}[l^{\infty}]| = r (h/r)^n = h (h/r)^{n-1}.
+\]
+\item[(b)] Whenever $|S|$ divides $|\widehat{S}|$ (in particular, whenever $\cl(S) \le 2$ by Theorem~\ref{thm:class2} or $\cl(S) < l$ by Theorem~\ref{thm:baer-lazard}(b)), we have $|S:K| \mid (h/r)$, and therefore
+\[
+  |S|\,|S:K|^{n-1} = |K|\,|S:K|^n \;\Big|\; |\widehat{G}[l^{\infty}]|
+\]
+unconditionally. In particular, $|G|_l = |S|$ divides $|\widehat{G}|$.
 \end{enumerate}
 \end{theorem}
 
-\noindent\textbf{Verification scope and organization.}
-Section~\ref{sec:prelim} recalls Alon's localization lemma and basic class-$2$ commutator identities. Section~\ref{sec:class2-lazard} proves Theorems~\ref{thm:class2} and~\ref{thm:baer-lazard} completely analytically (with Theorem~\ref{thm:baer-lazard}(b) citing the classical Lazard correspondence for $2 \le c < p$ and proving the Lie-commutator vanishing step analytically). Section~\ref{sec:extraspecial} proves the Symplectic Additivity Rigidity Lemma and Theorem~\ref{thm:extraspecial}. Section~\ref{sec:sylow} proves Theorem~\ref{thm:sylow} and records concrete applications including $\mathrm{SL}_2(\mathbb{F}_5)$ ($l=2$), $\mathrm{SL}_2(\mathbb{F}_8)$ ($l=2$), and $\mathrm{GL}_3(\Ftwo)$ ($l=3,7$). Section~\ref{sec:comp} reports exact zero-float Smith normal form certificates (including groups of orders $256$, $512$, and $1024$ beyond Alon's order-$255$ census, and $U(4,\Ftwo)$ where $p = 2 < 4$), 50-digit \texttt{mpmath} complex evaluations, and the exact inventory of 40 Pure-Init Lean~4.36.0 declarations. Appendix~\ref{app:repro} provides exact reproducibility instructions.
+\noindent\textbf{Organization and verification summary.}
+Section~\ref{sec:prelim} recalls Alon's localization lemma and basic class-$2$ commutator identities. Section~\ref{sec:class2-lazard} proves Theorems~\ref{thm:class2} and~\ref{thm:baer-lazard}, establishing the explicit identification with Okay's $D_2(G)^{\mathrm{ab}}$. Section~\ref{sec:extraspecial} proves the Symplectic Additivity Rigidity Lemma and Theorem~\ref{thm:extraspecial} (including the uniform analytical proof for all rank-$1$ extraspecial groups of order $p^3$). Section~\ref{sec:sylow} proves Theorem~\ref{thm:sylow} and applies it to $\mathrm{SL}_2(\mathbb{F}_5)$ ($l=2$), $\mathrm{SL}_2(\mathbb{F}_5) \times C_{2^8}$ ($l=2$), $\mathrm{SL}_2(\mathbb{F}_8)$ ($l=2$), and $\mathrm{GL}_3(\Ftwo)$ ($l=3,7$). Section~\ref{sec:comp} separates exact zero-float Python certificates (25 Smith normal form computations, lower central series orders, Sylow intersection distributions, exhaustive cocycle/Baer/quadruple checks), separate 50-digit \texttt{mpmath} floating-point consistency checks, and 45 selected Pure-Init Lean~4.36.0 audited declarations. Appendix~\ref{app:repro} documents exact reproducibility commands and pinned package versions.
 
 \section{Preliminaries}\label{sec:prelim}
 
 For completeness we include a short proof of Alon's localization isomorphism~\eqref{eq:loc} and standard class-$2$ commutator identities.
 
-\begin{lemma}[{\cite[Lemma~2.4]{Alon2015}}]\label{lem:loc}
+\begin{lemma}[{\cite[Definition~2.5 and Lemma~2.6]{Alon2015}}]\label{lem:loc}
 For any finite group $G$ and prime $l$, the restriction map $\widehat{G}[l^{\infty}] \to \widehat{G[l^{\infty}]}$ is an isomorphism of finite abelian groups. Moreover, a function $f : G[l^{\infty}] \to \Cstar$ belongs to $\widehat{G[l^{\infty}]}$ if and only if $f|_L \in \widehat{L}$ for every $L \in \Syl_l(G)$.
 \end{lemma}
 \begin{proof}
-Write $|G| = n l^a$ with $l \nmid n$, and choose $b \in \ZZ$ with $bn \equiv 1 \pmod{l^a}$. Any $f \in \widehat{G}[l^{\infty}]$ satisfies $f(g)^{l^a} = 1$ (since $g^{|G|} = 1$ and $f$ has $l$-power order), so $f(g) = f(g)^{bn} = f(g^n)^b$. Since $g^n \in G[l^{\infty}]$, this shows that the restriction map is injective. Conversely, given $f_0 \in \widehat{G[l^{\infty}]}$, define $\tilde{f}(g) := f_0(g^n)^b$. If $g, h \in G$ commute, then $g^n, h^n \in G[l^{\infty}]$ commute and $(gh)^n = g^n h^n$, so $\tilde{f}(gh) = f_0(g^n h^n)^b = \tilde{f}(g)\tilde{f}(h)$. For $g \in G[l^{\infty}]$, we have $\tilde{f}(g) = f_0(g)^{bn} = f_0(g)$ because $f_0(g)^{l^a} = 1$. Finally, $\tilde{f}^{l^a} = 1$, so $\tilde{f} \in \widehat{G}[l^{\infty}]$. For the second statement, any two commuting elements of $G[l^{\infty}]$ generate a finite abelian $l$-subgroup, which by Sylow's theorem is contained in some $L \in \Syl_l(G)$.
+Write $|G| = m l^a$ with $l \nmid m$, and choose $b \in \ZZ$ with $bm \equiv 1 \pmod{l^a}$. Any $f \in \widehat{G}[l^{\infty}]$ satisfies $f(g)^{l^a} = 1$ (since $g^{|G|} = 1$ gives $f(g)^{ml^a} = 1$, and $f$ has $l$-power order), so $f(g) = f(g)^{bm} = f(g^m)^b$. Since $g^m \in G[l^{\infty}]$, restriction is injective. Conversely, given $f_0 \in \widehat{G[l^{\infty}]}$, define $\tilde{f}(g) := f_0(g^m)^b$. If $g, h \in G$ commute, then $g^m, h^m \in G[l^{\infty}]$ commute and $(gh)^m = g^m h^m$, so $\tilde{f}(gh) = f_0(g^m h^m)^b = \tilde{f}(g)\tilde{f}(h)$. For $g \in G[l^{\infty}]$, we have $f_0(g)^{l^a} = 1$, so $\tilde{f}(g) = f_0(g)^{bm} = f_0(g)$. Finally, $\tilde{f}^{l^a} = 1$, so $\tilde{f} \in \widehat{G}[l^{\infty}]$. For the second statement, any two commuting elements of $G[l^{\infty}]$ generate a finite abelian $l$-subgroup, which by Sylow's theorem is contained in some $L \in \Syl_l(G)$ (and in particular their product lies in $L \subseteq G[l^{\infty}]$).
 \end{proof}
 
 \begin{lemma}[Class-2 Commutator Identities]\label{lem:comm}
@@ -175,7 +207,27 @@ To see that $\Psi : H(G) \to \Hom(G', \Cstar)$ is well-defined, suppose $f(gh) =
 
 Its kernel consists precisely of those $f \in H(G)$ satisfying $f(gh) = f(g)f(h)$ for all $g, h \in G$, which is $\Hom(G, \Cstar) \cong \Hom(G/G', \Cstar)$ (of order $|G/G'|$).
 
-It remains to show that $\Psi$ is surjective. Let $\lambda \in \Hom(G', \Cstar)$. Since $G' \le Z(G)$ is a subgroup of a finite abelian group and $\Cstar$ is divisible, choose an extension $\tilde{\lambda} \in \Hom(Z(G), \Cstar)$ with $\tilde{\lambda}|_{G'} = \lambda$. If $G$ is abelian, then $G' = \{1\}$ and $\lambda = 1$, so $f = \tilde{\lambda} \in \Hom(G, \Cstar) = \ker(\Psi)$ satisfies $\Psi(f) = \lambda$. In general, by the structure theorem for finite abelian groups, decompose
+To verify $f|_{G'} = \Psi(f)^2$, let $f \in H(G)$ with $\lambda = \Psi(f)$. For any $g, h \in G$, since $[g,h] \in G' \le Z(G)$ commutes with $hg$, we have
+\[
+  f(gh) = f(hg[g,h]) = f(hg)f([g,h]) = f(h)f(g)\lambda([h,g])f([g,h]) = f(g)f(h)\lambda([g,h])^{-1}f([g,h]).
+\]
+Comparing with $f(gh) = f(g)f(h)\lambda([g,h])$ yields $f([g,h]) = \lambda([g,h])^2$. Since $G'$ is abelian, $f|_{G'} \in \Hom(G', \Cstar)$, and since both sides are homomorphisms agreeing on the generating commutators, $f|_{G'} = \lambda^2$.
+
+To identify $H(G)$ with $\Hom(D_2(G)^{\mathrm{ab}}, \Cstar)$, recall $D_2(G) = \{(g, g^{-1}c) : g \in G,\; c \in G'\}$. Defining $\tau(g) := (g, g^{-1}) \in D_2(G)$, centrality of $G'$ gives
+\[
+  \tau(g)\tau(h) = (gh, g^{-1}h^{-1}) = (gh, (gh)^{-1}[g,h]) = \tau(gh)(1, [g,h]).
+\]
+(Here $g^{-1}h^{-1} = (hg)^{-1} = (gh[h,g])^{-1} = [g,h](gh)^{-1} = (gh)^{-1}[g,h]$.) Thus any $\chi \in \Hom(D_2(G), \Cstar)$ defines $f(g) := \chi(\tau(g))$ and $\lambda(c) := \chi(1, c)^{-1}$ satisfying $f(gh) = f(g)f(h)\lambda([g,h])$, so $f \in H(G)$. Conversely, given $f \in H(G)$ with $\lambda = \Psi(f)$, define $\chi(g, g^{-1}c) := f(g)\lambda(c)^{-1}$. Since $c \in G' \le Z(G)$ commutes with $g$, we have
+\begin{align*}
+  \chi\bigl((g, g^{-1}c)(h, h^{-1}c')\bigr)
+  &= \chi\bigl(gh, (gh)^{-1}[g,h]cc'\bigr)
+   = f(gh)\lambda([g,h]cc')^{-1} \\
+  &= f(g)f(h)\lambda([g,h])\lambda([g,h])^{-1}\lambda(c)^{-1}\lambda(c')^{-1}
+   = \chi(g, g^{-1}c)\chi(h, h^{-1}c'),
+\end{align*}
+establishing a mutual inverse isomorphism $\Hom(D_2(G)^{\mathrm{ab}}, \Cstar) \xrightarrow{\sim} H(G)$.
+
+It remains to give the explicit direct proof that $\Psi$ is surjective. Let $\lambda \in \Hom(G', \Cstar)$. Since $G' \le Z(G)$ is a subgroup of a finite abelian group and $\Cstar$ is divisible, choose an extension $\tilde{\lambda} \in \Hom(Z(G), \Cstar)$ with $\tilde{\lambda}|_{G'} = \lambda$. If $G$ is abelian, then $G' = \{1\}$ and $\lambda = 1$, so $f = \tilde{\lambda} \in \Hom(G, \Cstar) = \ker(\Psi)$ satisfies $\Psi(f) = \lambda$. In general, by the structure theorem for finite abelian groups, decompose
 \[
   G/Z(G) = \bigoplus_{i=1}^{d} \langle \bar{x}_i \rangle,
 \]
@@ -252,45 +304,49 @@ Similarly, $[k, h]^s$ commutes with $g$ and $[hk[k,h]^s, g] = [h,g][k,g]$, so
   g \circ (h \circ k) = ghk [k,h]^s [h,g]^s [k,g]^s = (g \circ h) \circ k.
 \]
 \end{itemize}
-Thus $(G,\circ)$ is an abelian group of order $|G|$. If $\chi \in \Hom((G,\circ), \Cstar)$ and $g, h \in G$ commute, then $\chi(gh) = \chi(g \circ h) = \chi(g)\chi(h)$, so $\chi \in \widehat{G}$. Pointwise multiplication agrees on $\Hom((G,\circ), \Cstar)$ and $\widehat{G}$, giving an injective homomorphism $\Hom((G,\circ), \Cstar) \hookrightarrow \widehat{G}$. Since $|\Hom((G,\circ), \Cstar)| = |G|$, Lagrange's theorem gives $|G| \mid |\widehat{G}|$.
-
-(b) If $c = 1$, then $G$ is abelian and $\widehat{G} = \Hom(G, \Cstar) \cong G$. Assume now $2 \le c < p$ (in particular, $p \ge 3$). By the Lazard Lie ring correspondence (Lazard \cite{Lazard1954}; see also Khukhro \cite[Ch.~10]{Khukhro1998}), there exists a finite nilpotent Lie ring $L = (G, +, [\cdot,\cdot])$ of nilpotency class $c$ on the same underlying set $G$ such that $(G,+)$ is a finite abelian $p$-group of order $|G|$ (say $|G| = p^a$, so the local ring $\ZZ_{(p)}$ acts naturally on $(G,+)$ via $\ZZ_{(p)} / p^a \ZZ_{(p)} \cong \ZZ/p^a\ZZ$) and the group multiplication in $G$ is given by the truncated Baker-Campbell-Hausdorff series
+Thus $(G,\circ)$ is an abelian group of order $|G|$. If $\chi \in \Hom((G,\circ), \Cstar)$ and $g, h \in G$ commute, then $\chi(gh) = \chi(g \circ h) = \chi(g)\chi(h)$, so $\chi \in \widehat{G}$. Pointwise multiplication agrees on $\Hom((G,\circ), \Cstar)$ and $\widehat{G}$, giving an injective homomorphism $\Hom((G,\circ), \Cstar) \hookrightarrow \widehat{G}$. Moreover, for any $\chi \in \Hom((G,\circ), \Cstar)$ and arbitrary $g, h \in G$, we have $gh = (g \circ h)[g,h]^s$ (since $[h,g]^s [g,h]^s = 1$), and because $[g,h]^s$ commutes with $g \circ h$,
 \[
-  gh = \mathrm{BCH}_c(g, h) = g + h + \frac{1}{2}[g, h] + \sum_{k=3}^{c} H_k(g, h),
+  \chi(gh) = \chi(g \circ h)\chi([g,h]^s) = \chi(g)\chi(h)\chi([g,h])^s,
 \]
-where by Dynkin's formula each homogeneous component $H_k(g,h)$ is a $\mathbb{Q}$-linear combination of left-normed Lie brackets $[z_1, z_2, \dots, z_k]$ with $z_i \in \{g, h\}$ whose coefficients have the form
+showing $\chi \in H(G)$ with associated homomorphism $c \mapsto \chi(c)^s$. Since both $\Hom((G,\circ), \Cstar)$ and $H(G)$ have order $|G|$, we obtain $\Hom((G,\circ), \Cstar) = H(G)$ and $|G| \mid |\widehat{G}|$.
+
+(b) If $c \le 1$, then $G$ is abelian (including the trivial group $G = \{1\}$ with $c = 0$) and $\widehat{G} = \Hom(G, \Cstar) \cong G$. Assume now $2 \le c < p$ (in particular, $p \ge 3$). By the classical Lazard Lie ring correspondence (Lazard \cite{Lazard1954}; see also Khukhro \cite[Ch.~10]{Khukhro1998}), there exists a finite nilpotent Lie ring $L = (G, +, [\cdot,\cdot]_L)$ of nilpotency class $c$ on the same underlying set $G$ such that $(G,+)$ is a finite abelian $p$-group of order $|G|$ (say $|G| = p^a$, so the local ring $\ZZ_{(p)}$ acts naturally on $(G,+)$ via $\ZZ_{(p)} / p^a \ZZ_{(p)} \cong \ZZ/p^a\ZZ$) and the group multiplication in $G$ is given by the truncated Baker-Campbell-Hausdorff series
+\[
+  gh = \mathrm{BCH}_c(g, h) = g + h + \frac{1}{2}[g, h]_L + \sum_{k=3}^{c} H_k(g, h),
+\]
+where by Dynkin's formula each homogeneous component $H_k(g,h)$ ($3 \le k \le c$) is a sum of left-normed Lie brackets $[z_1, z_2, \dots, z_k]_L$ with $z_i \in \{g, h\}$ whose individual summand coefficients have the form
 \[
   \frac{(-1)^{m-1}}{m \, k \prod_{i=1}^{m} p_i! \, q_i!}
 \]
-with $1 \le m \le k$, $p_i + q_i \ge 1$, and $\sum_{i=1}^{m}(p_i + q_i) = k$. Since $k \le c < p$, every integer $m$, $k$, $p_i$, $q_i$ satisfies $p \nmid m$, $p \nmid k$, $p \nmid p_i!$, and $p \nmid q_i!$, so every coefficient lies in $\ZZ_{(p)}$ and $\mathrm{BCH}_c(g,h)$ is well-defined on $L$.
+with $1 \le m \le k$, $p_i, q_i \in \ZZ_{\ge 0}$, $p_i + q_i > 0$, and $\sum_{i=1}^{m}(p_i + q_i) = k$ (see \cite[Ch.~10]{Khukhro1998} for the denominator property). Since $k \le c < p$, every integer $m$, $k$, $p_i$, $q_i$ satisfies $p \nmid m$, $p \nmid k$, $p \nmid p_i!$, and $p \nmid q_i!$, so every coefficient lies in $\ZZ_{(p)}$ and $\mathrm{BCH}_c(g,h)$ is well-defined on $L$.
 
-We claim that whenever $gh = hg$ in $G$, we have $[g,h] = 0$ in $L$. Let $L = L_1 \supseteq L_2 \supseteq \cdots \supseteq L_{c+1} = 0$ be the lower central series of $L$, so $[L_i, L_j] \subseteq L_{i+j}$. We prove by induction on $r \in \{2, \dots, c+1\}$ that $[g,h] \in L_r$. The base case $r = 2$ holds because $[L, L] = L_2$. Suppose $[g,h] \in L_r$. For any $k \ge 3$ and any left-normed bracket $[z_1, z_2, \dots, z_k]$ with $z_i \in \{g, h\}$, if $z_1 = z_2$ then the bracket is $0$; otherwise $[z_1, z_2] = \pm[g,h] \in L_r$, so bracketing successively with $z_3, \dots, z_k \in L_1$ places the term in $L_{r + k - 2} \subseteq L_{r+1}$. Hence $H_k(g,h), H_k(h,g) \in L_{r+1}$ for all $k \ge 3$. Since $gh = hg$ gives $\mathrm{BCH}_c(g,h) - \mathrm{BCH}_c(h,g) = 0$ and $\frac{1}{2}[g,h] - \frac{1}{2}[h,g] = [g,h]$ (by antisymmetry $[h,g] = -[g,h]$), we obtain
+We claim that whenever $gh = hg$ in $G$, we have $[g,h]_L = 0$ in $L$. Let $L = L_1 \supseteq L_2 \supseteq \cdots \supseteq L_{c+1} = 0$ be the lower central series of $L$, extended by $L_j := 0$ for all $j > c$, so that $[L_i, L_j]_L \subseteq L_{i+j}$. We prove by induction on $r \in \{2, \dots, c+1\}$ that $[g,h]_L \in L_r$. The base case $r = 2$ holds because $[L, L]_L = L_2$. For the inductive step ($2 \le r \le c$), assume $[g,h]_L \in L_r$. For any $3 \le k \le c$ and any left-normed bracket $[z_1, z_2, \dots, z_k]_L$ with $z_i \in \{g, h\}$, if $z_1 = z_2$ then the bracket is $0$; otherwise $[z_1, z_2]_L = \pm[g,h]_L \in L_r$, so bracketing successively with $z_3, \dots, z_k \in L_1$ places the term in $L_{r + k - 2} \subseteq L_{r+1}$. Hence $H_k(g,h), H_k(h,g) \in L_{r+1}$ for all $3 \le k \le c$. Since $gh = hg$ gives $\mathrm{BCH}_c(g,h) - \mathrm{BCH}_c(h,g) = 0$ and $\frac{1}{2}[g,h]_L - \frac{1}{2}[h,g]_L = [g,h]_L$ (by antisymmetry $[h,g]_L = -[g,h]_L$), we obtain
 \[
-  [g,h] = -\sum_{k=3}^{c} \bigl(H_k(g,h) - H_k(h,g)\bigr) \in L_{r+1}.
+  [g,h]_L = -\sum_{k=3}^{c} \bigl(H_k(g,h) - H_k(h,g)\bigr) \in L_{r+1}.
 \]
-By induction, $[g,h] \in L_{c+1} = 0$. Therefore every Lie bracket of length at least $2$ in $\{g, h\}$ vanishes, and $gh = \mathrm{BCH}_c(g,h) = g + h$. Consequently, $\Hom((G,+), \Cstar)$ embeds as a subgroup of $\widehat{G}$, and $|G| = |\Hom((G,+), \Cstar)|$ divides $|\widehat{G}|$.
+By induction, $[g,h]_L \in L_{c+1} = 0$. Therefore every Lie bracket of length at least $2$ in $\{g, h\}$ vanishes, and $gh = \mathrm{BCH}_c(g,h) = g + h$. Consequently, $\Hom((G,+), \Cstar)$ embeds as a subgroup of $\widehat{G}$, and $|G| = |\Hom((G,+), \Cstar)|$ divides $|\widehat{G}|$.
 \end{proof}
 
 \section{Symplectic Rigidity and Proof of Theorem~\ref{thm:extraspecial}}\label{sec:extraspecial}
 
-The exact determination of $\widehat{G}$ for all extraspecial groups of rank $m \ge 2$ rests on a single elementary rigidity lemma valid in all characteristics.
+The exact determination of $\widehat{G}$ for all extraspecial groups of rank $m \ge 2$ rests on an elementary symplectic additivity rigidity lemma valid in all characteristics. We note that the odd-characteristic statement (in the dual form of functions on isotropic subspaces, including odd composite moduli) appears in Delfosse et al.\ \cite[Lemma~1]{Delfosse2017}, and the dimensions and characteristic-$2$ quadratic extension reflect the cohomological computation of Okay and Sheinbaum \cite[Theorem~4.8 and Corollary~4.11]{OkaySheinbaum2021}. Note that the values of $g$ are immediately confined to $A[p]$ (an $\Fp$-vector space), so allowing an arbitrary additive abelian target $A$ adds convenience rather than essential generality. We provide a self-contained elementary defect proof covering all primes simultaneously.
 
 \begin{lemma}[Symplectic Additivity Rigidity]\label{lem:symp-rigid}
-Let $p$ be any prime, let $m \ge 2$, and let $(V, \omega)$ be a $2m$-dimensional nondegenerate alternating bilinear space over $\Fp$. Let $A$ be any abelian group (written additively), and let $g : V \to A$ be any function satisfying $g(u+v) = g(u) + g(v)$ whenever $\omega(u,v) = 0$. Define the defect $\Delta(u,v) := g(u+v) - g(u) - g(v) \in A$. Then:
+Let $p$ be any prime, let $m \ge 2$, and let $(V, \omega)$ be a $2m$-dimensional nondegenerate alternating bilinear space over $\Fp$. Let $A$ be any additive abelian group (not necessarily finite), and let $g : V \to A$ be any function satisfying $g(u+v) = g(u) + g(v)$ whenever $\omega(u,v) = 0$. Define the defect $\Delta(u,v) := g(u+v) - g(u) - g(v) \in A$. Then:
 \begin{enumerate}
 \item[(a)] If $p$ is odd, then $\Delta(u,v) = 0$ for all $u, v \in V$, so $g \in \Hom(V, A[p])$.
 \item[(b)] If $p = 2$, then there exists a unique $d \in A[2]$ such that $\Delta(u,v) = \omega(u,v) d$ for all $u, v \in V$. Consequently, for any quadratic form $Q : V \to \Ftwo$ whose polar form is $\omega$ (meaning $Q(u+v) - Q(u) - Q(v) = \omega(u,v)$ in $\Ftwo$), there is a unique $h \in \Hom(V, A[2])$ such that $g(u) = h(u) + Q(u) d$ for all $u \in V$. (Here $Q(u) d \in A[2]$ is well-defined because $2d = 0$.)
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Observe first that $\Delta(u,v) = \Delta(v,u)$, that $g(0) = 0$ (as $\omega(0,0) = 0$), and that $g(ku) = kg(u)$ for all $k \in \ZZ$ (since $\omega(u, ku) = 0$, by induction and $g(-u) = -g(u)$). In particular, $p g(u) = g(pu) = g(0) = 0$ for all $u \in V$.
+Observe first that $\Delta(u,v) = \Delta(v,u)$, that $g(0) = 0$ (as $\omega(0,0) = 0$), and that $g(ku) = kg(u)$ for all $k \in \ZZ$ (since $\omega(u, ku) = 0$, by induction and $g(-u) = -g(u)$). In particular, $p g(u) = g(pu) = g(0) = 0$ for all $u \in V$, so $g(V) \subseteq A[p]$.
 
 \emph{Step 1 (Mutually orthogonal pairs).}
-Suppose $(u,v)$ and $(e,f)$ are mutually orthogonal (so $\omega(u,e) = \omega(u,f) = 0$ and $\omega(v,e) = \omega(v,f) = 0$) with $\omega(u,v) + \omega(e,f) = 0$. Then $\omega(u+e, v+f) = 0$ and $\omega(u+v, e+f) = 0$. Evaluating $g(u+v+e+f)$ in two ways gives
+Suppose $(u,v)$ and $(e_1,e_2)$ are mutually orthogonal (so $\omega(u,e_1) = \omega(u,e_2) = 0$ and $\omega(v,e_1) = \omega(v,e_2) = 0$) with $\omega(u,v) + \omega(e_1,e_2) = 0$. Then $\omega(u+e_1, v+e_2) = 0$ and $\omega(u+v, e_1+e_2) = 0$. Evaluating $g(u+v+e_1+e_2)$ in two ways gives
 \[
-  g(u) + g(e) + g(v) + g(f) = g(u+e) + g(v+f) = g(u+v+e+f) = g(u+v) + g(e+f),
+  g(u) + g(e_1) + g(v) + g(e_2) = g(u+e_1) + g(v+e_2) = g(u+v+e_1+e_2) = g(u+v) + g(e_1+e_2),
 \]
-so $\Delta(u,v) + \Delta(e,f) = 0$, i.e., $\Delta(u,v) = -\Delta(e,f)$.
+so $\Delta(u,v) + \Delta(e_1,e_2) = 0$, i.e., $\Delta(u,v) = -\Delta(e_1,e_2)$.
 
 \emph{Step 2 (Invariance in each argument).}
 Let $u, v \in V$ with $\omega(u,v) = \alpha \neq 0$. For any $w \in \{u,v\}^{\perp}$, we have $\omega(v,w) = 0$ and $\omega(u+v, w) = 0$, so
@@ -300,7 +356,7 @@ Let $u, v \in V$ with $\omega(u,v) = \alpha \neq 0$. For any $w \in \{u,v\}^{\pe
   = g((u+v) + w)
   = g(u) + g(v) + g(w) + \Delta(u,v),
 \end{multline*}
-yielding $\Delta(u, v+w) = \Delta(u,v)$. Next, since $\operatorname{span}(u,v)$ is a hyperbolic plane, its orthogonal complement $\{u,v\}^{\perp}$ is a nondegenerate symplectic space of dimension $2m - 2 \ge 2$ (as $m \ge 2$), so there exist $e, f \in \{u,v\}^{\perp}$ with $\omega(e,f) = -\alpha$. For any $t \in \Fp$, $(e,f)$ is also mutually orthogonal to $(u, v + tu)$ and $\omega(u, v+tu) = \alpha$, so Step~1 gives $\Delta(u, v+tu) = -\Delta(e,f) = \Delta(u,v)$.
+yielding $\Delta(u, v+w) = \Delta(u,v)$. Next, since $\operatorname{span}(u,v)$ is a hyperbolic plane, its orthogonal complement $\{u,v\}^{\perp}$ is a nondegenerate symplectic space of dimension $2m - 2 \ge 2$ (as $m \ge 2$), so there exist $e_1, e_2 \in \{u,v\}^{\perp}$ with $\omega(e_1,e_2) = -\alpha$. For any $t \in \Fp$, $(e_1,e_2)$ is also mutually orthogonal to $(u, v + tu)$ and $\omega(u, v+tu) = \alpha$, so Step~1 gives $\Delta(u, v+tu) = -\Delta(e_1,e_2) = \Delta(u,v)$.
 
 Now let $v' \in V$ be any vector with $\omega(u, v') = \alpha$. Then $v' - v \in u^{\perp}$. Since $u \in u^{\perp} \setminus \{u,v\}^{\perp}$ and $\dim u^{\perp} = 2m - 1 = 1 + \dim \{u,v\}^{\perp}$, we have $u^{\perp} = \Fp u \oplus \{u,v\}^{\perp}$. Write $v' - v = tu + w$ with $t \in \Fp$ and $w \in \{u,v\}^{\perp}$. Note that $w \in \{u, v+tu\}^{\perp}$ as well, so applying both invariance properties yields
 \[
@@ -309,9 +365,9 @@ Now let $v' \in V$ be any vector with $\omega(u, v') = \alpha$. Then $v' - v \in
 By symmetry $\Delta(u,v) = \Delta(v,u)$, we also have $\Delta(u', v) = \Delta(u, v)$ whenever $\omega(u', v) = \alpha$.
 
 \emph{Step 3 (Dependence only on $\omega(u,v)$).}
-Let $(u,v)$ and $(u',v')$ be any two pairs in $V$ with $\omega(u,v) = \omega(u',v') = \alpha \neq 0$. If $v, v'$ are linearly independent, then nondegeneracy of $\omega$ guarantees that $z \mapsto (\omega(z,v), \omega(z,v'))$ is surjective onto $\Fp^2$; pick $z \in V$ with $\omega(z,v) = \omega(z,v') = \alpha$. Applying Step~2 three times gives
+Let $(u,v)$ and $(u',v')$ be any two pairs in $V$ with $\omega(u,v) = \omega(u',v') = \alpha \neq 0$. If $v, v'$ are linearly independent, then nondegeneracy of $\omega$ guarantees that $y \mapsto (\omega(y,v), \omega(y,v'))$ is surjective onto $\Fp^2$; pick $y \in V$ with $\omega(y,v) = \omega(y,v') = \alpha$. Applying Step~2 three times gives
 \[
-  \Delta(u,v) = \Delta(z,v) = \Delta(z,v') = \Delta(u',v').
+  \Delta(u,v) = \Delta(y,v) = \Delta(y,v') = \Delta(u',v').
 \]
 If $v, v'$ are linearly dependent (so $v' = \lambda v$ with $\lambda \in \Fp^*$), since $\dim u^{\perp} = 2m - 1 \ge 3$, pick $w_0 \in u^{\perp} \setminus \Fp v$ and set $w := v + w_0$. Then $\omega(u,w) = \alpha$ and $w$ is linearly independent from both $v$ and $v'$. Applying Step~2 and the independent case twice yields $\Delta(u,v) = \Delta(u,w) = \Delta(u',v')$.
 
@@ -339,105 +395,138 @@ If $p = 2$, set $d := \delta(1) \in A[2]$; then $\Delta(u,v) = \omega(u,v) d$ fo
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:extraspecial}]
-We write the target group $\Cstar$ additively as $A = \mathbb{Q}/\ZZ$ (via $t \mapsto e^{2\pi i t}$), noting that $A$ is divisible and $A[n] \cong \ZZ/n\ZZ$ for every $n \ge 1$.
+Since every $g \in G$ has finite order $\ord(g)$, any $f \in \widehat{G}$ satisfies $f(g)^{\ord(g)} = 1$, so its image lies inside the torsion subgroup $\mu_{\infty} \le \Cstar$ (the group of all roots of unity). Via the exponential isomorphism $t \mapsto e^{2\pi i t}$, we identify $\mu_{\infty}$ with the additive divisible abelian group $A := \mathbb{Q}/\ZZ$, noting that $A[n] \cong \ZZ/n\ZZ$ for every $n \ge 1$.
 
 \emph{Part (a): $p = 2$, $m \ge 2$, $G \cong 2_{\pm}^{1+2m}$.}
-Let $V = \Ftwo^{2m}$ with coordinates $(x_1, \dots, x_m, y_1, \dots, y_m)$, and define a bilinear form $b : V \times V \to \Ftwo$ by
+Let $V = \Ftwo^{2m}$ with coordinates $u = (x_1, \dots, x_m, y_1, \dots, y_m)$ and $u' = (x_1', \dots, x_m', y_1', \dots, y_m')$, and define bilinear forms $b_{+}, b_{-} : V \times V \to \Ftwo$ by
 \[
   b_{+}(u, u') = \sum_{i=1}^{m} x_i y_i', \qquad b_{-}(u, u') = x_1 x_1' + y_1 y_1' + \sum_{i=1}^{m} x_i y_i'.
 \]
-Equip $G = V \times \Ftwo$ with multiplication $(u,a)(v,b) = (u+v, a+b+b_{\pm}(u,v))$. Then $\omega(u,v) := b_{\pm}(u,v) + b_{\pm}(v,u) = \sum_{i=1}^{m}(x_i y_i' + y_i x_i')$ is a nondegenerate alternating form on $V$, $Z(G) = G' = \{0\} \times \Ftwo$, and $(u,0)^2 = (0, Q_{\pm}(u))$ where $Q_{\pm}(u) := b_{\pm}(u,u)$ has polar form $\omega$ and Arf invariant $0$ (resp.\ $1$). Thus these two groups realize $2_{+}^{1+2m}$ and $2_{-}^{1+2m}$ respectively. (Two elements $(u,a)$ and $(v,b)$ commute if and only if $\omega(u,v) = 0$.)
+Equip $G = V \times \Ftwo$ with multiplication $(u,a)(v,b) = (u+v, a+b+b_{\pm}(u,v))$. By direct check, $\omega(u,v) := b_{\pm}(u,v) + b_{\pm}(v,u) = \sum_{i=1}^{m}(x_i y_i' + y_i x_i')$ is a nondegenerate alternating form on $V$, $Z(G) = G' = \{0\} \times \Ftwo$ (with generator $z = (0,1)$), and $(u,0)^2 = (0, Q_{\pm}(u))$ where $Q_{\pm}(u) := b_{\pm}(u,u)$ has polar form $\omega$. The quadratic form $Q_{+}$ has Arf invariant $0$ (realizing the central product $D_8^{*m} \cong 2_{+}^{1+2m}$) and $Q_{-}$ has Arf invariant $1$ (realizing $Q_8 * D_8^{*(m-1)} \cong 2_{-}^{1+2m}$), matching the classification \cite[Theorem~5.5.2]{Gorenstein1980}. Moreover, $(u,a)$ and $(v,b)$ commute in $G$ if and only if $\omega(u,v) = 0$.
 
-Let $f \in \widehat{G}$. Since $(u,0)$ commutes with the central element $(0,a)$, we have $f(u,a) = g(u) + ac$, where $g(u) := f(u,0)$ and $c := f(0,1) \in A[2]$ satisfies $2c = 0$. Whenever $\omega(u,v) = 0$, the semicharacter condition yields
+Let $f \in \widehat{G}$ (valued in $A = \mathbb{Q}/\ZZ$). Since $(u,0)$ commutes with the central element $(0,a)$, we have $f(u,a) = g(u) + ac$, where $g(u) := f(u,0)$ and $c := f(0,1) \in A[2]$ satisfies $2c = 0$. Whenever $\omega(u,v) = 0$, the semicharacter condition yields
 \[
   g(u+v) + b_{\pm}(u,v)c = g(u) + g(v).
 \]
 Define $\widetilde{\Delta}(u,v) := g(u+v) - g(u) - g(v) + b_{\pm}(u,v)c \in A$, so $\widetilde{\Delta}(u,v) = 0$ whenever $\omega(u,v) = 0$.
 
-Fix any pair $(u,v) \in V^2$ with $\omega(u,v) = 1$. Since $m \ge 2$, the nondegenerate subspace $\{u,v\}^{\perp}$ has dimension $2m - 2 \ge 2$, so pick $(e,f)$ in $\{u,v\}^{\perp}$ with $\omega(e,f) = 1$. Because $\omega(u+e, v+f) = 1 + 1 = 0$, $\omega(u+v, e+f) = 0$, $\omega(u,e) = 0$, and $\omega(v,f) = 0$, expanding $g(u+v+e+f)$ in two ways yields
+Fix any pair $(u,v) \in V^2$ with $\omega(u,v) = 1$. Since $m \ge 2$, the nondegenerate subspace $\{u,v\}^{\perp}$ has dimension $2m - 2 \ge 2$, so pick $(e_1, e_2)$ in $\{u,v\}^{\perp}$ with $\omega(e_1, e_2) = 1$. Because $\omega(u+e_1, v+e_2) = 1 + 1 = 0$, $\omega(u+v, e_1+e_2) = 0$, $\omega(u, e_1) = 0$, and $\omega(v, e_2) = 0$, expanding $g(u+v+e_1+e_2)$ in two ways yields
 \[
-  g(u+e) + g(v+f) - b_{\pm}(u+e, v+f)c = g(u+v+e+f) = g(u+v) + g(e+f) - b_{\pm}(u+v, e+f)c.
+  g(u+e_1) + g(v+e_2) - b_{\pm}(u+e_1, v+e_2)c = g(u+v+e_1+e_2) = g(u+v) + g(e_1+e_2) - b_{\pm}(u+v, e_1+e_2)c.
 \]
-Expanding $g(u+e) = g(u)+g(e)-b_{\pm}(u,e)c$ and $g(v+f) = g(v)+g(f)-b_{\pm}(v,f)c$ and using $2c = 0$ (so all signs on $c$ coincide), we obtain
-\[
-  \widetilde{\Delta}(u,v) + \widetilde{\Delta}(e,f)
-  = \bigl(b_{\pm}(u+v, e+f) + b_{\pm}(u+e, v+f) + b_{\pm}(u,e) + b_{\pm}(v,f) + b_{\pm}(u,v) + b_{\pm}(e,f)\bigr) c.
-\]
-Expanding the bilinear form $b_{\pm}$ modulo $2$, all cross terms cancel except $b_{\pm}(v,e) + b_{\pm}(e,v) = \omega(v,e) = 0$. Hence $\widetilde{\Delta}(u,v) + \widetilde{\Delta}(e,f) = 0$.
+Expanding $g(u+e_1) = g(u)+g(e_1)-b_{\pm}(u,e_1)c$ and $g(v+e_2) = g(v)+g(e_2)-b_{\pm}(v,e_2)c$ and using $2c = 0$ (so all signs on $c$ coincide), we obtain
+\begin{align*}
+  \widetilde{\Delta}(u,v) + \widetilde{\Delta}(e_1,e_2)
+  &= \bigl(b_{\pm}(u+v, e_1+e_2) + b_{\pm}(u+e_1, v+e_2) \\
+  &\qquad + b_{\pm}(u,e_1) + b_{\pm}(v,e_2) + b_{\pm}(u,v) + b_{\pm}(e_1,e_2)\bigr) c.
+\end{align*}
+Expanding the bilinear form $b_{\pm}$ modulo $2$, all cross terms cancel except $b_{\pm}(v,e_1) + b_{\pm}(e_1,v) = \omega(v,e_1) = 0$. Hence $\widetilde{\Delta}(u,v) + \widetilde{\Delta}(e_1,e_2) = 0$.
 
-The exact same orthogonality conditions hold with $u$ and $v$ interchanged (since $\omega(v,u) = 1$), so $\widetilde{\Delta}(v,u) + \widetilde{\Delta}(e,f) = 0$ as well. Subtracting the two equations yields
+The exact same orthogonality conditions hold with $u$ and $v$ interchanged (since $\omega(v,u) = 1$), so $\widetilde{\Delta}(v,u) + \widetilde{\Delta}(e_1,e_2) = 0$ as well. Subtracting the two equations yields
 \[
   0 = \widetilde{\Delta}(u,v) - \widetilde{\Delta}(v,u) = \bigl(b_{\pm}(u,v) - b_{\pm}(v,u)\bigr)c = \omega(u,v)c = c.
 \]
-Thus $c = 0$, meaning every $f \in \widehat{G}$ vanishes on $Z(G)$ and satisfies $f(u,a) = g(u)$ with $g(u+v) = g(u) + g(v)$ whenever $\omega(u,v) = 0$. By Lemma~\ref{lem:symp-rigid}(b), $g$ has the unique form $g(u) = h(u) + Q_{\pm}(u)d$ with $h \in \Hom(V, A[2])$ and $d \in A[2]$. Conversely, every such map satisfies $f((u,a)(v,b)) = g(u+v) = g(u) + g(v) = f(u,a) + f(v,b)$ whenever $\omega(u,v) = 0$. Therefore $\widehat{G} \cong \Hom(V, A[2]) \oplus A[2] \cong (\ZZ/2\ZZ)^{2m+1}$ and $|\widehat{G}| = 2^{2m+1} = |G|$.
+Thus $c = 0$, meaning every $f \in \widehat{G}$ vanishes on $Z(G)$ and satisfies $f(u,a) = g(u)$ with $g(u+v) = g(u) + g(v)$ whenever $\omega(u,v) = 0$. By Lemma~\ref{lem:symp-rigid}(b), $g$ has the unique form $g(u) = h(u) + Q_{\pm}(u)d$ with $h \in \Hom(V, A[2])$ and $d \in A[2]$. Conversely, every such map satisfies $f((u,a)(v,b)) = g(u+v) = g(u) + g(v) = f(u,a) + f(v,b)$ whenever $\omega(u,v) = 0$. Returning to multiplicative notation ($A[2] = \{1, -1\} \cong \Ftwo$), every $f \in \widehat{G}$ has the unique form $f(u,a) = (-1)^{\ell(u) + d Q_{\pm}(u)}$ with $\ell \in \Hom(V, \Ftwo)$ and $d \in \Ftwo$. Therefore $\widehat{G} \cong (\ZZ/2\ZZ)^{2m+1}$ and $|\widehat{G}| = 2^{2m+1} = |G|$.
 
 \emph{Parts (b) and (c): $p$ odd, $m \ge 2$, $G \cong p_{\pm}^{1+2m}$.}
-Let $Z = Z(G) = \langle z \rangle \cong \ZZ/p\ZZ$, and let $V = G/Z \cong \Fp^{2m}$ carry the nondegenerate alternating form $\omega$ defined by $[\tilde{u}, \tilde{v}] = z^{\omega(u,v)}$ for lifts $\tilde{u}, \tilde{v} \in G$. By Theorem~\ref{thm:baer-lazard}(a), $(G,\circ)$ is a finite abelian $p$-group of order $p^{2m+1}$ agreeing with $G$ on commuting pairs, and $\Hom((G,\circ), A) \subseteq \widehat{G}$. Moreover, $g^{\circ k} = g^k$ for all $g \in G$ and $k \in \ZZ$ (since $g$ commutes with itself).
+Let $Z = Z(G) = \langle z \rangle \cong \ZZ/p\ZZ$, and let $V = G/Z \cong \Fp^{2m}$ carry the nondegenerate alternating form $\omega$ defined by $[\tilde{u}, \tilde{v}] = z^{\omega(u,v)}$ for lifts $\tilde{u}, \tilde{v} \in G$. Write $A_{\circ} := (G, \circ)$ for the Baer circle group from Theorem~\ref{thm:baer-lazard}(a), which is a finite abelian $p$-group of order $p^{2m+1}$ agreeing with $G$ on commuting pairs, so $\Hom(A_{\circ}, A) \subseteq \widehat{G}$. Moreover, $g^{\circ k} = g^k$ for all $g \in G$ and $k \in \ZZ$ (since $g$ commutes with itself), and the quotient $A_{\circ}/Z$ coincides with $G/Z = V$ (since commutators lie in $Z$).
 \begin{itemize}
-\item For $G \cong p_{+}^{1+2m}$ (exponent $p$), every element of $(G,\circ)$ has order dividing $p$, so $(G,\circ) \cong (\ZZ/p\ZZ)^{2m+1}$. Given any $f \in \widehat{G}$, set $c := f(z) \in A[p]$ and choose $f_c \in \Hom((G,\circ), A)$ with $f_c(z) = c$.
-\item For $G \cong p_{-}^{1+2m}$ (exponent $p^2$), realize $G$ as the central product $(p_{-}^{1+2}) \circ (p_{+}^{1+2})^{\circ(m-1)}$ with generators $x_1, y_1, \dots, x_m, y_m$ satisfying $x_1^p = z$, $y_1^p = x_i^p = y_i^p = z^p = 1$ ($i \ge 2$), and $[y_i, x_i] = z$. Then in $(G,\circ)$, we have $\ord_{\circ}(x_1) = p^2$ (with $x_1^{\circ p} = z$), $\ord_{\circ}(y_1) = \ord_{\circ}(x_i) = \ord_{\circ}(y_i) = p$ ($i \ge 2$), and these $2m$ elements generate $(G,\circ)$; since $p^2 \cdot p^{2m-1} = |G|$, we have $(G,\circ) \cong (\ZZ/p\ZZ)^{2m-1} \times (\ZZ/p^2\ZZ)$ as an internal direct sum. Given any $f \in \widehat{G}$, set $c := f(z) \in A[p]$, choose $\tilde{c} \in A$ with $p\tilde{c} = c$ (by divisibility of $A$), and define $f_c \in \Hom((G,\circ), A)$ by $f_c(x_1) = \tilde{c}$ and $f_c(y_1) = f_c(x_i) = f_c(y_i) = 0$ ($i \ge 2$). Then $f_c(z) = f_c(x_1^{\circ p}) = p\tilde{c} = c = f(z)$.
+\item For $G \cong p_{+}^{1+2m}$ (exponent $p$), every element of $A_{\circ}$ has order dividing $p$, so $A_{\circ} \cong (\ZZ/p\ZZ)^{2m+1}$.
+\item For $G \cong p_{-}^{1+2m}$ (exponent $p^2$), since $A_{\circ}/Z \cong V$ has exponent $p$, we have $p A_{\circ} \le Z$. Since $G$ (hence $A_{\circ}$) has exponent $p^2$, we have $p A_{\circ} \neq 0$, and because $|Z| = p$ this forces $|p A_{\circ}| = p$. By the structure theorem for finite abelian groups, a finite abelian $p$-group of order $p^{2m+1}$ and exponent $p^2$ with $|p A_{\circ}| = p$ has exactly one cyclic factor of order $p^2$ and all remaining factors of order $p$, so $A_{\circ} \cong (\ZZ/p\ZZ)^{2m-1} \times (\ZZ/p^2\ZZ)$.
 \end{itemize}
-In both cases, set $h := f - f_c \in \widehat{G}$. Because $h(z) = 0$ and $z$ commutes with every element of $G$, we have $h(gz) = h(g)$ for all $g \in G$, so $h$ descends to a well-defined map $\bar{h} : V \to A$. Whenever $\omega(u,v) = 0$, the lifts $\tilde{u}, \tilde{v} \in G$ commute, so $\bar{h}(u+v) = h(\tilde{u}\tilde{v}) = h(\tilde{u}) + h(\tilde{v}) = \bar{h}(u) + \bar{h}(v)$. By Lemma~\ref{lem:symp-rigid}(a), $\bar{h} \in \Hom(V, A[p])$, so $h$ factors through the canonical quotient map $(G,\circ) \to G/Z = V$. Hence $h \in \Hom((G,\circ), A)$ and therefore $f = h + f_c \in \Hom((G,\circ), A)$. This proves $\widehat{G} = \Hom((G,\circ), A)$ in both cases, yielding (b) and (c).
+In both cases, given any $f \in \widehat{G}$, set $c := f(z) \in A[p]$. Because $Z$ is a subgroup of the finite abelian group $A_{\circ}$ and $A$ is divisible, the homomorphism $Z \to A$ sending $z \mapsto c$ extends to some $f_c \in \Hom(A_{\circ}, A)$. Set $h := f - f_c \in \widehat{G}$. Because $h(z) = 0$ and $z$ commutes with every element of $G$, we have $h(gz) = h(g)$ for all $g \in G$, so $h$ descends to a well-defined map $\bar{h} : V \to A$. Whenever $\omega(u,v) = 0$, the lifts $\tilde{u}, \tilde{v} \in G$ commute, so $\bar{h}(u+v) = h(\tilde{u}\tilde{v}) = h(\tilde{u}) + h(\tilde{v}) = \bar{h}(u) + \bar{h}(v)$. By Lemma~\ref{lem:symp-rigid}(a), $\bar{h} \in \Hom(V, A[p])$, so $h$ factors through the canonical quotient homomorphism $A_{\circ} \to A_{\circ}/Z = V$. Hence $h \in \Hom(A_{\circ}, A)$ and therefore $f = h + f_c \in \Hom(A_{\circ}, A)$. This proves $\widehat{G} = \Hom(A_{\circ}, A)$ in both cases, yielding (b) and (c).
 
-\emph{Contrast at $m = 1$.}
-For $p$ odd, two non-central elements of $p_{+}^{1+2}$ commute if and only if their images in $\Fp^2$ lie on the same $1$-dimensional line. Thus $f(u,a) = g(u) + ac$ belongs to $\widehat{p_{+}^{1+2}}$ if and only if $c \in A[p]$ and $g$ is linear on each of the $p + 1$ lines of $\Fp^2$ independently, giving $\widehat{p_{+}^{1+2}} \cong (\ZZ/p\ZZ)^{p+2}$ of order $p^{p+2} > p^3$. The exact invariant factors for $D_8$, $Q_8$, and $3_{-}^{1+2}$ are verified in Table~\ref{tab:snf}.
+\emph{Uniform analytical proof for rank $m = 1$ (all primes $p$).}
+Let $G$ be any extraspecial group of order $p^3$ (for any prime $p$, including $p = 2$), with center $Z = Z(G) = \langle z \rangle \cong \ZZ/p\ZZ$. The quotient $G/Z \cong \Fp^2$ contains exactly $p + 1$ lines ($1$-dimensional subspaces), whose preimages in $G$ are $p + 1$ abelian subgroups $A_0, A_1, \dots, A_p$ of order $p^2$ covering $G$ and satisfying $A_i \cap A_j = Z$ for all $i \neq j$. Two non-central elements $g, h \in G \setminus Z$ commute if and only if their images in $G/Z \cong \Fp^2$ are linearly dependent (otherwise $G = \langle g, h, Z \rangle$ would be abelian, contradiction), i.e., if and only if $g, h$ lie in a common $A_i$. Therefore, restriction gives an exact isomorphism of abelian groups
+\[
+  \widehat{G} \xrightarrow{\;\sim\;} \bigl\{ (f_0, f_1, \dots, f_p) \in \prod_{i=0}^{p} \Hom(A_i, A) : f_0|_Z = f_1|_Z = \cdots = f_p|_Z \bigr\}.
+\]
+For each $i$, the restriction map $\Hom(A_i, A) \to \Hom(Z, A)$ is surjective (by divisibility of $A$) with kernel $\Hom(A_i/Z, A) \cong A[p]$ of order $p$. Since $|\Hom(Z, A)| = p$, this gives $|\widehat{G}| = p \cdot p^{p+1} = p^{p+2} > p^3$.
+
+If $\exp(G) = p$ ($G \cong p_{+}^{1+2}$, $p$ odd), then every $A_i$ has exponent $p$, so every tuple consists of maps into $A[p]$ and $\widehat{G} \cong (\ZZ/p\ZZ)^{p+2}$.
+
+If $\exp(G) = p^2$ ($G \cong D_8$, $Q_8$, or $p_{-}^{1+2}$ for any odd prime $p$), reorder the subgroups so that $A_0 = \langle x \rangle \cong \ZZ/p^2\ZZ$ with $x^p = z$. For each $i \in \{1, \dots, p\}$, pick $x_i \in A_i \setminus Z$; then $x_i^p \in Z = \langle z \rangle$, so write $x_i^p = z^{a_i}$ with $a_i \in \{0, \dots, p-1\}$. The subgroup $A_i$ is generated by $x_i$ and $z$ subject to $x_i^p = z^{a_i}$, $z^p = 1$, and $x_i z = z x_i$. A homomorphism $f_0 \in \Hom(A_0, A)$ is uniquely determined by $t := f_0(x) \in A[p^2]$ (with $f_0(z) = f_0(x^p) = pt \in A[p]$). For each $i \in \{1, \dots, p\}$, a homomorphism $f_i \in \Hom(A_i, A)$ agrees with $f_0$ on $Z$ if and only if $f_i(z) = pt$ and $p f_i(x_i) = a_i pt$, i.e., $f_i(x_i) = a_i t + d_i$ for a unique $d_i \in A[p]$. (Conversely, any $d_i \in A[p]$ defines a valid $f_i \in \Hom(A_i, A)$ since $p(a_i t + d_i) = a_i pt = f_0(z^{a_i})$ and $p(pt) = p^2 t = 0$.) Thus the map
+\[
+  A[p^2] \times A[p]^p \xrightarrow{\;\sim\;} \widehat{G}, \qquad (t, d_1, \dots, d_p) \longmapsto (f_0, f_1, \dots, f_p),
+\]
+is an isomorphism of abelian groups, giving $\widehat{G} \cong (\ZZ/p\ZZ)^p \times (\ZZ/p^2\ZZ)$ for every prime $p$ (in particular, $(\ZZ/2\ZZ)^2 \times \ZZ/4\ZZ$ for $D_8$ and $Q_8$, and $(\ZZ/3\ZZ)^3 \times \ZZ/9\ZZ$ for $3_{-}^{1+2}$).
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:sylow} and Applications}\label{sec:sylow}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sylow}]
-By Lemma~\ref{lem:loc}, we have $\widehat{G}[l^{\infty}] \cong \widehat{G[l^{\infty}]}$, and a map $f : G[l^{\infty}] \to \Cstar$ lies in $\widehat{G[l^{\infty}]}$ if and only if $f|_L \in \widehat{L}$ for every $L \in \Syl_l(G)$.
+By Lemma~\ref{lem:loc}, we have $\widehat{G}[l^{\infty}] \cong \widehat{G[l^{\infty}]}$, and a map $f : G[l^{\infty}] \to \Cstar$ belongs to $\widehat{G[l^{\infty}]}$ if and only if $f|_L \in \widehat{L}$ for every $L \in \Syl_l(G)$.
 
-If $n_l = 1$, then $S \trianglelefteq G$ and $G[l^{\infty}] = S$, so $\widehat{G}[l^{\infty}] \cong \widehat{S}$, and $|S| = |G|_l$ divides $|\widehat{S}|$ by Theorem~\ref{thm:class2} (if $\cl(S) \le 2$) or Theorem~\ref{thm:baer-lazard}(b) (if $\cl(S) < l$).
+(a) If $n = 1$, then $S \trianglelefteq G$ and $G[l^{\infty}] = S$, so $\widehat{G}[l^{\infty}] \cong \widehat{S}$. Letting $I := \operatorname{im}(\operatorname{res}_{S \to K} : \widehat{S} \to \widehat{K})$ with $r = |I|$ and $h = |\widehat{S}|$, we have $r (h/r)^1 = h = |\widehat{S}| = |\widehat{G}[l^{\infty}]|$, proving (a) for $n = 1$.
 
-Assume now $n_l \ge 2$ and $L_1 \cap L_2 = K$ for all distinct $L_1, L_2 \in \Syl_l(G)$, with $K \le Z(S)$. By Sylow's conjugacy theorem, $K$ is normalized by all of $G$ and satisfies $K \le Z(L)$ for every $L \in \Syl_l(G)$. Moreover, the sets $L \setminus K$ ($L \in \Syl_l(G)$) are pairwise disjoint, and their union with $K$ is all of $G[l^{\infty}]$.
+Assume now $n \ge 2$ and $L_1 \cap L_2 = K$ for all distinct $L_1, L_2 \in \Syl_l(G)$, with $K \le Z(S)$. For any $g \in G$, conjugation maps distinct pairs of Sylow $l$-subgroups to distinct pairs, so $gKg^{-1} = gL_1g^{-1} \cap gL_2g^{-1} = K$; hence $K \trianglelefteq G$. For any $L \in \Syl_l(G)$, choose $g \in G$ with $L = gSg^{-1}$; then $K = gKg^{-1} \le gZ(S)g^{-1} = Z(L)$. Thus every $L \in \Syl_l(G)$ centralizes $K$.
 
-For each $L \in \Syl_l(G)$, define a subgroup $H_0(L) \le \widehat{L}$ of maps trivial on $K$:
-\begin{itemize}
-\item If $\cl(L) < l$, let $H_L := \Hom((L,+), \Cstar)$ (from Theorem~\ref{thm:baer-lazard}(b)) and $H_0(L) := \{f \in H_L : f|_K = 1\}$. Since $K \le Z(L)$, commuting elements of $K$ multiply as in $(L,+)$, so $(K,+) = K$ is a subgroup of $(L,+)$ of order $|K|$. By divisibility of $\Cstar$, restriction $H_L \to \Hom(K, \Cstar)$ is surjective, so $|H_0(L)| = |L|/|K| = |L:K| = |S:K|$.
-\item If $\cl(L) \le 2$, let $H_L := H(L)$ (from Theorem~\ref{thm:class2}) with its exact homomorphism $\Psi_L : H(L) \to \Hom(L', \Cstar)$, and define
+Now consider the subgroup generated by all Sylow $l$-subgroups of $G$:
 \[
-  H_0(L) := \bigl\{ f \in H(L) : f|_K = 1 \text{ and } \Psi_L(f)|_{K \cap L'} = 1 \bigr\}.
+  N := \langle L : L \in \Syl_l(G) \rangle \le G.
 \]
-Clearly $\ker(\Psi_L|_{H_0(L)}) = \{f \in \Hom(L/L', \Cstar) : f|_K = 1\} \cong \Hom(L/KL', \Cstar)$, of order $|L:KL'|$. We claim that $\operatorname{im}(\Psi_L|_{H_0(L)}) = \Hom(L'/(K \cap L'), \Cstar)$ (viewed as homomorphisms on $L'$ trivial on $K \cap L'$). Given any $\lambda \in \Hom(L', \Cstar)$ trivial on $K \cap L'$, since $K L'/K \cong L'/(K \cap L')$ is a subgroup of the finite abelian group $Z(L)/K$ and $\Cstar$ is divisible, $\lambda$ extends to a homomorphism $\tilde{\lambda} \in \Hom(Z(L), \Cstar)$ with $\tilde{\lambda}|_K = 1$. Constructing $f \in H(L)$ from $\tilde{\lambda}$ via~\eqref{eq:thm11-f}, every $k \in K \le Z(L)$ has normal form $u = 0, z = k$, so $f(k) = \tilde{\lambda}(k)^2 = 1$. Thus $f \in H_0(L)$ and $\Psi_L(f) = \lambda$. By the First Isomorphism Theorem,
+Since every generator $L$ centralizes $K$, the entire subgroup $N$ centralizes $K$ (i.e., $K \le Z(N)$). Moreover, every $L \in \Syl_l(G)$ is an $l$-subgroup of $N$ of order $|G|_l = |N|_l$, so $L \in \Syl_l(N)$. By Sylow's theorem applied to $N$, any two $L_1, L_2 \in \Syl_l(G)$ are conjugate by some element $x \in N$: $x L_1 x^{-1} = L_2$. Because $x$ centralizes $K$, the conjugation isomorphism $c_x : L_1 \xrightarrow{\sim} L_2$ fixes $K$ pointwise. Pullback along $c_x$ therefore yields an isomorphism $\widehat{L_2} \xrightarrow{\sim} \widehat{L_1}$ commuting with the restriction homomorphisms to $\widehat{K}$. Consequently, the restriction image
 \[
-  |H_0(L)| = |L:KL'| \cdot |L' : K \cap L'| = |L:KL'| \cdot |KL':K| = |L:K| = |S:K|.
+  I := \operatorname{im}\bigl(\operatorname{res}_{L \to K} : \widehat{L} \to \widehat{K}\bigr) \le \widehat{K}
 \]
-\end{itemize}
-Because the sets $L \setminus K$ are pairwise disjoint and every $f_L \in H_0(L)$ equals $1$ on $K$, gluing tuples $(f_L)_{L \in \Syl_l(G)} \in \prod_L H_0(L)$ produces an injective group homomorphism
-\[
-  \prod_{L \in \Syl_l(G)} H_0(L) \hookrightarrow \widehat{G[l^{\infty}]} \cong \widehat{G}[l^{\infty}].
-\]
-Hence $|S:K|^{n_l}$ divides $|\widehat{G}[l^{\infty}]|$. Since both $|S|$ and $|S:K|^{n_l}$ are powers of $l$, $|S| = |K| \cdot |S:K|$ divides $|S:K|^{n_l}$ whenever $|S:K|^{n_l - 1} \ge |K|$. In particular, this holds when $K = \{1\}$, and also whenever $|K|^2 \le |S|$ (as $n_l \equiv 1 \pmod l$ and $n_l \ge 2$ imply $n_l - 1 \ge l \ge 2$). This proves (a).
+is identical for every $L \in \Syl_l(G)$, and every $|\widehat{L}|$ equals $h := |\widehat{S}|$.
 
-For (b), consider the subgroup
+Set $r := |I|$. Because the sets $L \setminus K$ ($L \in \Syl_l(G)$) are pairwise disjoint and their union with $K$ equals $G[l^{\infty}]$, Lemma~\ref{lem:loc} gives a bijection between $\widehat{G}[l^{\infty}]$ and the set of compatible tuples
 \[
-  M := \bigl\{ f \in \widehat{G[l^{\infty}]} : \forall L \in \Syl_l(G),\; f|_L \in H_L \text{ and (if } l=2 \text{ and } \cl(L)\le 2\text{) } \Psi_L(f|_L)|_{K \cap L'} = 1 \bigr\}
+  \bigl\{ (f_L)_{L \in \Syl_l(G)} \in \prod_{L \in \Syl_l(G)} \widehat{L} : f_{L_1}|_K = f_{L_2}|_K \text{ for all } L_1, L_2 \in \Syl_l(G) \bigr\}.
 \]
-and the restriction homomorphism $\rho : M \to \Hom(K, \Cstar)$, $f \mapsto f|_K$. By construction, $\ker(\rho) \cong \prod_{L \in \Syl_l(G)} H_0(L)$ has order $|S:K|^{n_l}$. It suffices to check that $\rho$ is surjective: given $\mu \in \Hom(K, \Cstar)$,
-\begin{itemize}
-\item if $\cl(S) < l$, then as noted above $\mu$ extends to $f_L \in H_L = \Hom((L,+), \Cstar)$ for every $L \in \Syl_l(G)$, and these agree on $K$ and glue to $f \in M$ with $\rho(f) = \mu$;
-\item if $l = 2$, $\cl(S) \le 2$, and $K \cap S' = \{1\}$, then $K \cap L' = \{1\}$ for all $L \in \Syl_2(G)$ by conjugacy, so $\mu$ embeds into $L/L'$ and extends to a homomorphism $f_L \in \Hom(L/L', \Cstar) \subseteq H(L)$ for every $L \in \Syl_2(G)$, which glues to $f \in M$ with $\rho(f) = \mu$.
-\end{itemize}
-Thus $|M| = |\ker \rho| \cdot |\operatorname{im} \rho| = |S:K|^{n_l} \cdot |K| = |S| \cdot |S:K|^{n_l - 1}$ divides $|\widehat{G}[l^{\infty}]|$.
+Equivalently, we choose a common restriction $\mu \in \widehat{K}$ and, for each $L \in \Syl_l(G)$, a semicharacter $f_L \in \operatorname{res}_{L \to K}^{-1}(\mu)$. Such a tuple exists if and only if $\mu \in \bigcap_{L} \operatorname{im}(\operatorname{res}_{L \to K}) = I$, giving exactly $r$ choices for $\mu$. For each $\mu \in I$ and each $L \in \Syl_l(G)$, the fiber $\operatorname{res}_{L \to K}^{-1}(\mu)$ is a coset of $\ker(\operatorname{res}_{L \to K})$, hence has exact cardinality $|\widehat{L}| / |I| = h/r$, and choices across the $n$ Sylow $l$-subgroups are independent. Therefore,
+\[
+  |\widehat{G}[l^{\infty}]| = \sum_{\mu \in I} (h/r)^n = r(h/r)^n = h(h/r)^{n-1}.
+\]
+
+(b) Suppose $|S|$ divides $h = |\widehat{S}|$ (which holds whenever $\cl(S) \le 2$ by Theorem~\ref{thm:class2} or $\cl(S) < l$ by Theorem~\ref{thm:baer-lazard}(b)). Since $K$ is abelian, $|\widehat{K}| = |K|$, and since $I \le \widehat{K}$, Lagrange's theorem gives $r = |I| \mid |K|$. Write $h = a|S|$ and $|K| = br$ with positive integers $a, b$, and write $|S| = q|K|$ with $q = |S:K|$. Then
+\[
+  \frac{h}{r} = \frac{a|S|}{r} = \frac{abqr}{r} = abq = ab\,|S:K|,
+\]
+so $|S:K| \mid (h/r)$. Since $|S| \mid h$ and $n \ge 1$, it follows immediately that
+\[
+  |S|\,|S:K|^{n-1} = |K|\,|S:K|^n \;\Big|\; h(h/r)^{n-1} = r(h/r)^n = |\widehat{G}[l^{\infty}]|,
+\]
+and hence $|G|_l = |S| \mid |\widehat{G}|$.
 \end{proof}
 
 \noindent\textbf{Illustrative applications.}
+The Sylow counts, intersection histograms, and centrality properties quoted below are verified exhaustively by \texttt{scripts/verify\_zero\_float.py} (Section~\ref{sec:comp}).
 \begin{enumerate}
-\item For $G = \mathrm{SL}_2(\mathbb{F}_5)$ ($|G| = 120$) at $l = 2$: $S \cong Q_8$ ($\cl(S) = 2$), $n_2 = 5$, and every pair of distinct Sylow $2$-subgroups intersects in $K = Z(G) \cong C_2$ (central in $S$). Since $|S:K|^{n_2 - 1} = 4^4 = 256 \ge 2 = |K|$, Theorem~\ref{thm:sylow}(a) gives $4^5 = 2^{10} \mid |\widehat{G}[2^{\infty}]|$ (and in fact $|\widehat{G}[2^{\infty}]| = 2^{16}$, Table~\ref{tab:snf}).
-\item For $G = \mathrm{SL}_2(\mathbb{F}_8)$ ($|G| = 504$) at $l = 2$: $S \cong (\ZZ/2\ZZ)^3$ is a TI Sylow $2$-subgroup with $n_2 = 9$ and $K = \{1\}$. Theorem~\ref{thm:sylow}(a) gives $8^9 = 2^{27} = 134{,}217{,}728 \mid |\widehat{G}[2^{\infty}]|$, which is exact: $|\widehat{G}[2^{\infty}]| = 2^{27}$ (Table~\ref{tab:snf}).
-\item For $G = \mathrm{GL}_3(\Ftwo)$ ($|G| = 168$) at $l = 3$ and $l = 7$: the Sylow subgroups $C_3$ ($n_3 = 28$) and $C_7$ ($n_7 = 8$) are TI, so Theorem~\ref{thm:sylow}(a) gives $3^{28}$ and $7^8$ dividing $|\widehat{G}[3^{\infty}]|$ and $|\widehat{G}[7^{\infty}]|$; both bounds are exact (Table~\ref{tab:snf}). (At $l = 2$, pairs of Sylow $2$-subgroups $D_8$ have intersection sizes $\{1, 2, 4\}$ and are not central, so Theorem~\ref{thm:sylow} does not apply at $l = 2$, though direct SNF yields $|\widehat{G}[2^{\infty}]| = 2^{29}$.)
+\item For $G = \mathrm{SL}_2(\mathbb{F}_5)$ ($|G| = 120$) at $l = 2$: $S \cong Q_8$ ($\cl(S) = 2$), $N_2(G) = 5$, and all $10$ distinct pairs of Sylow $2$-subgroups intersect in the central subgroup $K = Z(G) \cong C_2$. Here $h = |\widehat{Q_8}| = 16$. Moreover, the map $\chi : Q_8 \to \Cstar$ defined by $\chi(\pm 1) = \pm 1$ and $\chi(\pm i) = \chi(\pm j) = \chi(\pm k) = \pm \sqrt{-1}$ lies in $\widehat{Q_8}$ (every commuting pair lies in one of the maximal cyclic subgroups $\langle i \rangle, \langle j \rangle, \langle k \rangle$, on each of which $\chi$ is a homomorphism sending $-1 \mapsto -1$), so $r = |I| = 2$. Thus Theorem~\ref{thm:sylow}(a) yields the exact order
+\[
+  |\widehat{G}[2^{\infty}]| = 2 (16/2)^5 = 2^{16} = 65536,
+\]
+matching Table~\ref{tab:snf}.
+\item For $G = \mathrm{SL}_2(\mathbb{F}_5) \times C_{2^8}$ at $l = 2$: $S \cong Q_8 \times C_{2^8}$, $K = Z(G) \cong C_2 \times C_{2^8}$ ($|K| = 512$, $|S:K| = 4$, $N_2(G) = 5$, $K \cap [S,S] \cong C_2$, and $|S:K|^4 = 256 < 512 = |K|$). Theorem~\ref{thm:sylow}(a,b) applies unconditionally with $h = 2^{12}$ and $r = 2^9$, giving $|\widehat{G}[2^{\infty}]| = 2^9 (2^{12}/2^9)^5 = 2^{24}$ and $|S|\,|S:K|^4 = 2^{19} \mid 2^{24}$.
+\item For $G = \mathrm{SL}_2(\mathbb{F}_8)$ ($|G| = 504$) at $l = 2$: $S \cong (\ZZ/2\ZZ)^3$ is a TI Sylow $2$-subgroup with $N_2(G) = 9$ and $K = \{1\}$ (all $36$ pairs intersect trivially). Theorem~\ref{thm:sylow}(a) gives the exact order $|\widehat{G}[2^{\infty}]| = 1 \cdot 8^9 = 2^{27} = 134217728$ (Table~\ref{tab:snf}).
+\item For $G = \mathrm{GL}_3(\Ftwo)$ ($|G| = 168$) at $l = 3$ and $l = 7$: the Sylow subgroups $C_3$ ($N_3(G) = 28$) and $C_7$ ($N_7(G) = 8$) are TI, so Theorem~\ref{thm:sylow}(a) gives the exact orders $3^{28}$ and $7^8$ (Table~\ref{tab:snf}). At $l = 2$, the $21$ Sylow $2$-subgroups $D_8$ produce $210$ pairs with intersection-size distribution $\{1 : 84,\; 2 : 84,\; 4 : 42\}$, and the nontrivial intersections (sizes $2$ and $4$) fail to be central in the Sylow subgroups, so Theorem~\ref{thm:sylow} does not apply at $l = 2$ (direct SNF yields $|\widehat{G}[2^{\infty}]| = 2^{29}$).
 \end{enumerate}
 
 \section{Computational Verification and Lean~4.36.0 Formalization}\label{sec:comp}
 
-\subsection{Exact Zero-Float Smith Normal Form Certificates}
+\subsection{Exact Zero-Float Python Certificates and Separate Floating-Point Checks}
 
-Following \cite[Section~6]{Alon2015}, for any finite group $G$ and prime $l$, the abelian group $\widehat{G}[l^{\infty}] \cong \widehat{G[l^{\infty}]}$ is isomorphic to the Pontryagin dual of the finitely presented abelian group $\Gamma(G[l^{\infty}])$ generated by symbols $\{[g] : g \in G[l^{\infty}]\}$ subject to $[ab] = [a] + [b]$ whenever $a, b \in G[l^{\infty}]$ commute. The deterministic script \texttt{scripts/verify\_zero\_float.py} (audited to contain zero floating-point literals, zero float calls, and zero banned imports: \texttt{AST=(0,0,0)}) contracts maximal cyclic subgroups, performs exact unimodular pivot elimination over $\ZZ$, and computes the exact invariant factors via SymPy's \texttt{invariant\_factors(..., domain=ZZ)}. Table~\ref{tab:snf} summarizes all $25$ exact certificates stored in \texttt{data/certificates.json}.
+Following \cite[Section~7]{Alon2015}, for any finite group $G$ and prime $l$, the abelian group $\widehat{G}[l^{\infty}] \cong \widehat{G[l^{\infty}]}$ is isomorphic to the Pontryagin dual of the finitely presented abelian group $\Gamma(G[l^{\infty}])$ generated by symbols $\{[g] : g \in G[l^{\infty}]\}$ subject to $[ab] = [a] + [b]$ whenever $a, b \in G[l^{\infty}]$ commute. The deterministic script \texttt{scripts/verify\_zero\_float.py} (audited by \texttt{scripts/check\_zero\_float.py} to contain zero floating-point literals, zero float calls, and zero banned imports: \texttt{AST=(0,0,0)}) contracts maximal cyclic subgroups, performs exact unimodular pivot elimination over $\ZZ$, and computes the exact invariant factors via SymPy's \texttt{invariant\_factors(..., domain=ZZ)}. For class-$2$ central extensions $G = V \times_B Z$ with multiplication $(u,a)(v,b) = (u+v, a+b+B(u,v))$, the routine \texttt{semichar\_class2\_snf} encodes relations with the opposite sign on central generators relative to $[ab] = [a] + [b]$, yielding an isomorphic abelian group by negating the central-generator columns.
+
+In Table~\ref{tab:snf}, the explicitly parametrized central extensions are:
+\begin{itemize}
+\item \emph{Non-split order $64$}: $V = (\ZZ/4\ZZ)^2$, central $Z = \langle z \rangle \cong \ZZ/4\ZZ$, multiplication
+\begin{align*}
+  (u_0, u_1, z_1)(v_0, v_1, z_2)
+  &= \bigl((u_0+v_0)\bmod 4,\; (u_1+v_1)\bmod 4, \\
+  &\qquad (z_1+z_2+u_1 v_0 + 2\mathbf{1}_{u_0+v_0 \ge 4} + \mathbf{1}_{u_1+v_1 \ge 4})\bmod 4\bigr),
+\end{align*}
+i.e.\ generated by $x_1, x_2, z$ with $z$ central of order $4$, $x_1^4 = z^2$, $x_2^4 = z$, and $[x_2, x_1] = z$.
+\item \emph{Bilinear extensions of $(\ZZ/4\ZZ)^4$}: $B(u,v) = u_1 v_3 + u_2 v_4$ (reduced mod $2$ or mod $4$ as indicated) and $B_{\mathrm{symp}}(u,v) = u_1 v_3 - u_3 v_1 + u_2 v_4 - u_4 v_2 \pmod 4$.
+\item \emph{Symplectic unipotent groups}: lower central series computation in \texttt{scripts/verify\_zero\_float.py} verifies that $U(4,\Ftwo)$ has LCS orders $[64, 8, 2, 1]$ (class $3$), $U(\mathrm{Sp}_4, \mathbb{F}_3)$ has LCS orders $[81, 9, 3, 1]$ (class $3$), and $U(\mathrm{Sp}_4, \mathbb{F}_4)$ has LCS orders $[256, 16, 1]$ (class $2$: the map $X(a,b,c,d) \mapsto (a,d)$ is a homomorphism onto $\mathbb{F}_4^2$ with central kernel $X(0,b,c,0)$). Thus $U(\mathrm{Sp}_4, \mathbb{F}_4)$ falls inside Theorem~\ref{thm:class2}.
+\end{itemize}
+Table~\ref{tab:snf} summarizes all $25$ exact certificates stored in \texttt{data/certificates.json}.
 
 \begin{table}[ht]
 \centering
-\caption{Exact Smith normal form invariants of $\widehat{G}[l^{\infty}]$ from \texttt{data/certificates.json}. Here $a^r$ denotes $r$ copies of $a$; for class-$2$ groups computed by \texttt{semichar\_class2\_snf}, $l$ equals the group's prime $p$ and $\widehat{G}$ is shown.}
+\caption{Exact SNF invariant factors of $\widehat{G}[l^{\infty}]$ from \texttt{data/certificates.json}. Here $a^r$ denotes $r$ copies of $a$; for class-$2$ rows computed by \texttt{semichar\_\allowbreak class2\_\allowbreak snf}, $l$ equals the group's prime $p$ and $\widehat{G}$ is reported.}
 \label{tab:snf}
 \small
 \begin{tabular}{@{}l r r r l@{}}
@@ -446,21 +535,21 @@ Group / prime & $|G|_l$ & $|\widehat{G}[l^{\infty}]|$ & Ratio & Invariant factor
 \midrule
 $D_8$, $l=2$ & $8$ & $16$ & $2$ & $2^2, 4$ \\
 $Q_8$, $l=2$ & $8$ & $16$ & $2$ & $2^2, 4$ \\
-$C_4 \circ Q_8$, $l=2$ & $16$ & $32$ & $2$ & $2^3, 4$ \\
+$C_4 * Q_8$, $l=2$ & $16$ & $32$ & $2$ & $2^3, 4$ \\
 $2_{+}^{1+4}$, $l=2$ & $32$ & $32$ & $1$ & $2^5$ \\
 $2_{-}^{1+4}$, $l=2$ & $32$ & $32$ & $1$ & $2^5$ \\
 Non-split order $64$, $l=2$ & $64$ & $1024$ & $16$ & $2^4, 4, 16$ \\
 $3_{+}^{1+2}$, $l=3$ & $27$ & $243$ & $9$ & $3^5$ \\
 $3_{-}^{1+2}$, $l=3$ & $27$ & $243$ & $9$ & $3^3, 9$ \\
-$C_4 \circ 2_{+}^{1+4}$, $l=2$ & $64$ & $64$ & $1$ & $2^6$ \\
+$C_4 * 2_{+}^{1+4}$, $l=2$ & $64$ & $64$ & $1$ & $2^6$ \\
 $3_{+}^{1+4}$, $l=3$ & $243$ & $243$ & $1$ & $3^5$ \\
 $3_{-}^{1+4}$, $l=3$ & $243$ & $243$ & $1$ & $3^3, 9$ \\
 $(\ZZ/4\ZZ)^4 \times_B \ZZ/2\ZZ$, $l=2$ & $512$ & $512$ & $1$ & $2, 4^4$ \\
 $(\ZZ/4\ZZ)^4 \times_B \ZZ/4\ZZ$, $l=2$ & $1024$ & $1024$ & $1$ & $4^5$ \\
 $(\ZZ/4\ZZ)^4 \times_{B_{\mathrm{symp}}} \ZZ/4\ZZ$, $l=2$ & $1024$ & $1024$ & $1$ & $2^2, 4^4$ \\
-$U(4,\Ftwo)$, $l=2$ ($p<n$) & $64$ & $4096$ & $64$ & $2^8, 4^2$ \\
+$U(4,\Ftwo)$, $l=2$ ($p<n$, class $3$) & $64$ & $4096$ & $64$ & $2^8, 4^2$ \\
 $U(\mathrm{Sp}_4,\mathbb{F}_3)$, $l=3$ (class $3$) & $81$ & $531441$ & $6561$ & $3^{10}, 9$ \\
-$U(\mathrm{Sp}_4,\mathbb{F}_4)$, $l=2$ (class $3$) & $256$ & $131072$ & $512$ & $2^9, 4^4$ \\
+$U(\mathrm{Sp}_4,\mathbb{F}_4)$, $l=2$ (class $2$) & $256$ & $131072$ & $512$ & $2^9, 4^4$ \\
 $C_2 \wr C_4$, $l=2$ & $64$ & $65536$ & $1024$ & $2^9, 4^2, 8$ \\
 $C_3 \wr C_3$, $l=3$ & $81$ & $531441$ & $6561$ & $3^{10}, 9$ \\
 $\mathrm{GL}_3(\Ftwo)$, $l=2$ & $8$ & $536870912$ & $67108864$ & $2^{13}, 4^8$ \\
@@ -473,17 +562,26 @@ $\mathrm{SL}_2(\mathbb{F}_8)$, $l=2$ & $8$ & $134217728$ & $16777216$ & $2^{27}$
 \end{tabular}
 \end{table}
 
-\noindent\textbf{Additional exact Python checks.}
-The script \texttt{scripts/verify\_zero\_float.py} also exhaustively verifies: (i) the exact Theorem~\ref{thm:class2} cocycle identity $f(gh) = f(g)f(h)\lambda([g,h])$ on all $|G|^2$ ordered pairs for $D_8$ ($64$), $Q_8$ ($64$), $C_4 \circ Q_8$ ($256$), $2_{+}^{1+4}$ ($1024$), $2_{-}^{1+4}$ ($1024$), the non-split class-$2$ group of order $64$ with $x^4=z^2, y^4=z, [y,x]=z$ ($4096$), $3_{+}^{1+2}$ ($729$), and $3_{-}^{1+2}$ ($729$); (ii) all Baer circle group axioms (Theorem~\ref{thm:baer-lazard}(a)) on $3_{+}^{1+2}$, $3_{-}^{1+2}$, and $5_{+}^{1+2}$; and (iii) the characteristic-$2$ cross-expansion identity of Theorem~\ref{thm:extraspecial}(a) on all $720$ mutually orthogonal hyperbolic quadruples in $\Ftwo^4$ for both $2_{+}^{1+4}$ and $2_{-}^{1+4}$. Independently, \texttt{scripts/hp\_check.py} evaluates the complex-valued function~\eqref{eq:thm11-f} using $50$-digit \texttt{mpmath} arithmetic on $D_8$, $Q_8$, $2_{+}^{1+4}$, $2_{-}^{1+4}$, the non-split order-$64$ group, and $3_{-}^{1+2}$, confirming maximum cocycle and commuting-pair residuals below $2.5 \times 10^{-50}$.
+\noindent\textbf{Additional exact Python checks and floating-point consistency checks.}
+For selected characters $\lambda$, chosen cyclic-lift extensions, and chosen roots $\alpha_i$, the exact script \texttt{scripts/verify\_zero\_float.py} exhaustively verifies: (i) the Theorem~\ref{thm:class2} cocycle identity $f(gh) = f(g)f(h)\lambda([g,h])$ on all $|G|^2$ ordered pairs for $D_8$ ($64$), $Q_8$ ($64$), $C_4 * Q_8$ ($256$), $2_{+}^{1+4}$ ($1024$), $2_{-}^{1+4}$ ($1024$), the non-split order-$64$ group ($4096$), $3_{+}^{1+2}$ ($729$), and $3_{-}^{1+2}$ ($729$); (ii) all Baer circle group axioms (Theorem~\ref{thm:baer-lazard}(a)) on $3_{+}^{1+2}$, $3_{-}^{1+2}$, and $5_{+}^{1+2}$; (iii) the characteristic-$2$ cross-expansion identity of Theorem~\ref{thm:extraspecial}(a) on all $720 = 15 \cdot 8 \cdot 3 \cdot 2$ mutually orthogonal hyperbolic quadruples in $\Ftwo^4$ for both $2_{+}^{1+4}$ and $2_{-}^{1+4}$; (iv) the exact lower central series orders of $U(4,\Ftwo)$, $U(\mathrm{Sp}_4,\mathbb{F}_3)$, and $U(\mathrm{Sp}_4,\mathbb{F}_4)$; and (v) the Sylow counts and pairwise intersection histograms of $\mathrm{SL}_2(\mathbb{F}_5)$ ($l=2$), $\mathrm{SL}_2(\mathbb{F}_8)$ ($l=2$), and $\mathrm{GL}_3(\Ftwo)$ ($l=2,3,7$).
+
+Separately, \texttt{scripts/hp\_check.py} provides a $50$-digit \emph{floating-point} complex numerical consistency check (sharing the group constructors of \texttt{scripts/verify\_zero\_float.py}) evaluating~\eqref{eq:thm11-f} for $D_8$, $Q_8$, $2_{+}^{1+4}$, $2_{-}^{1+4}$, the non-split order-$64$ group, and $3_{-}^{1+2}$, with an enforced test threshold of $10^{-45}$ and observed maximum residual $2.457 \times 10^{-50}$ across all commuting and cocycle pairs.
 
 \subsection{Pure-Init Lean~4.36.0 Formalization}
 
-The file \texttt{lean/\allowbreak AlonSemicharacters.lean} formalizes $40$ algebraic theorems and kernel-checked finite-group certificates in Pure-Init Lean~4.36.0 (no Mathlib, no external packages, no \texttt{sorry}, and no \texttt{native\_decide}). It compiles under \texttt{-DwarningAsError=true} and passes \texttt{lake env leanchecker --fresh} on \texttt{AlonSemicharacters}. Notice honestly that the Lean module proves the core abstract algebraic mechanisms (class-$2$ commutator calculus, the cocycle subgroup $H(G)$ and uniqueness of $\Psi$, the split and non-split normal-form cancellation identities of Theorem~\ref{thm:class2}, full Baer circle group axioms of Theorem~\ref{thm:baer-lazard}(a), the BCH antisymmetric cancellation step of Theorem~\ref{thm:baer-lazard}(b), the Bezout, characteristic-$2$ $c=0$, defect-linearity, and cross-expansion identities of Theorem~\ref{thm:extraspecial}, the arithmetic divisibility lemmas of Theorem~\ref{thm:sylow}, and kernel-verified certificates for $D_8$, $Q_8$, and $2_{\pm}^{1+4}$), while the classical structure theorem for finite abelian groups, divisibility of $\Cstar$, Sylow's theorem, Lazard's correspondence, and the full linear-algebraic steps of Lemma~\ref{lem:symp-rigid} are proved analytically in Sections~\ref{sec:class2-lazard} to~\ref{sec:sylow}.
+The file \texttt{lean/\allowbreak AlonSemicharacters.lean} contains $79$ \texttt{theorem} declarations in Pure-Init Lean~4.36.0 (no Mathlib, no external packages, no \texttt{sorry}, no \texttt{native\_decide}), compiles under \texttt{-DwarningAsError=true}, and passes \texttt{lake env leanchecker --fresh} on \texttt{AlonSemicharacters}. From those $79$ theorems, \texttt{lean/\allowbreak AuditAxioms.lean} audits $45$ selected declarations verbatim.
 
-Table~\ref{tab:lean} lists all $40$ audited declarations verbatim together with their exact axioms reported by \texttt{lean/AuditAxioms.lean}. Eighteen declarations use no axioms at all, and every declaration uses only a subset of $\{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$.
+We document the exact scope honestly:
+\begin{itemize}
+\item \emph{Derived-subgroup cocycle predicate (repaired):} \texttt{Class2Grp.InDerived} defines the derived subgroup $G' = [G,G]$ inductively as the subgroup generated by all commutators. \texttt{Class2Grp.\allowbreak IsCocycleSemichar} requires $\lambda$ to be a homomorphism \emph{only} on \texttt{InDerived} (not on all of $G$), admitting nontrivial cocycles such as \texttt{d8\_\allowbreak isCocycleSemichar\_\allowbreak nontrivial}. We prove \texttt{isCocycleSemichar\_\allowbreak isSemichar}, closure (\texttt{zero}, \texttt{add}, \texttt{neg}), agreement on commutators (\texttt{cocycle\_\allowbreak lambda\_\allowbreak eq\_\allowbreak on\_\allowbreak comm}), and agreement on the entire derived subgroup (\texttt{cocycle\_\allowbreak lambda\_\allowbreak eq\_\allowbreak on\_\allowbreak derived}).
+\item \emph{Scope of secondary algebraic lemmas:} \texttt{bch\_\allowbreak antisym\_\allowbreak diff} establishes a doubled identity $2(h_1 - h_2) = 2[x,y]$ (cancellation of $2$ remains external); \texttt{symplectic\_\allowbreak defect\_\allowbreak step} proves a conditional induction step; \texttt{extraspecial\_\allowbreak order\_\allowbreak exact} proves the power identity $p^{2m+1} = p^{2m} \cdot p$; \texttt{sylow\_\allowbreak exact\_\allowbreak gluing\_\allowbreak divides} proves the pure natural-number divisibility $s(s/k)^{n-1} \mid r(h/r)^n$ from $s \mid h$, $r \mid k$, $k \mid s$, $r > 0$, $k > 0$, $n \ge 1$; \texttt{census\_\allowbreak divisibility\_\allowbreak cert} checks $12$ numerical divisibility predicates; and \texttt{extraspecial\_\allowbreak 2plus/2minus\_*} check the polar identities and nondegeneracy on $V_4 = \Ftwo^4$.
+\item \emph{External analytical components:} The structure theorem for finite abelian groups, divisibility of $\Cstar$, Sylow's theorem, the Lazard correspondence, the classification of extraspecial groups, and the full linear-algebraic steps of Lemma~\ref{lem:symp-rigid} and Theorem~\ref{thm:sylow} are invoked or proved analytically in Sections~\ref{sec:class2-lazard} to~\ref{sec:sylow}, not formalized in Lean.
+\end{itemize}
+
+Table~\ref{tab:lean} lists all $45$ selected audited declarations verbatim together with their exact axioms reported by \texttt{lean/AuditAxioms.lean}. Exactly $22$ of these $45$ declarations use no axioms at all, and every declaration uses only a subset of $\{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$.
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.58\textwidth} >{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
-\caption{Complete inventory of all $40$ Lean~4.36.0 declarations audited in \texttt{lean/AuditAxioms.lean}. All names are under namespace \texttt{AlonSemicharacters}.}\label{tab:lean}\\
+\caption{All $45$ selected Lean~4.36.0 declarations audited in \texttt{lean/AuditAxioms.lean} (out of $79$ total theorems in \texttt{AlonSemicharacters.lean}). All names are under namespace \texttt{AlonSemicharacters}.}\label{tab:lean}\\
 \toprule
 Declaration & Axioms (from \texttt{\#print axioms}) \\
 \midrule
@@ -508,8 +606,11 @@ Declaration & Axioms (from \texttt{\#print axioms}) \\
 \texttt{Class2Grp.comm\_npow\_left} & \texttt{propext} \\
 \texttt{Class2Grp.comm\_npow\_right} & \texttt{propext} \\
 \texttt{Class2Grp.isCocycleSemichar\_isSemichar} & none \\
+\texttt{Class2Grp.isCocycleSemichar\_zero} & none \\
 \texttt{Class2Grp.isCocycleSemichar\_add} & none \\
+\texttt{Class2Grp.isCocycleSemichar\_neg} & none \\
 \texttt{Class2Grp.cocycle\_lambda\_eq\_on\_comm} & none \\
+\texttt{Class2Grp.cocycle\_lambda\_eq\_on\_derived} & none \\
 \texttt{Class2Grp.baer\_compat} & none \\
 \texttt{Class2Grp.baer\_id\_left} & none \\
 \texttt{Class2Grp.baer\_id\_right} & none \\
@@ -533,40 +634,58 @@ Declaration & Axioms (from \texttt{\#print axioms}) \\
 \texttt{extraspecial\_order\_exact} & none \\
 \texttt{sylow\_ti\_divisibility} & \texttt{propext} \\
 \texttt{sylow\_central\_index\_formula} & \texttt{propext, Quot.sound} \\
+\texttt{sylow\_exact\_gluing\_divides} & \texttt{propext, Quot.sound} \\
+\texttt{d8\_isCocycleSemichar\_nontrivial} & \texttt{propext, Quot.sound} \\
 \texttt{census\_divisibility\_cert} & none \\
 \end{longtable}
 
 \section{Conclusion}\label{sec:conclusion}
 
-We have established Alon's divisibility conjecture $|G| \mid |\widehat{G}|$ unconditionally for all finite groups of nilpotency class at most $2$ (Theorem~\ref{thm:class2}), for all finite $p$-groups of nilpotency class strictly less than $p$ (Theorem~\ref{thm:baer-lazard}), and for the $l$-part of every finite group whose Sylow $l$-subgroups satisfy the central-intersection or trivial-intersection hypotheses of Theorem~\ref{thm:sylow}. In addition, Theorem~\ref{thm:extraspecial} proves exact rigidity $|\widehat{G}| = |G| = p^{2m+1}$ for all extraspecial groups of rank $m \ge 2$ and every prime $p$. Alon's conjecture in full generality remains open outside these classes, notably for $2$-groups of nilpotency class at least $3$ and for general non-nilpotent groups without central-intersection Sylow subgroups.
+We have established explicit elementary proofs and refinements resolving Alon's divisibility conjecture $|G| \mid |\widehat{G}|$ for all finite groups of nilpotency class at most $2$ (Theorem~\ref{thm:class2}, identifying $H(G)$ with $\Hom(D_2(G)^{\mathrm{ab}}, \Cstar)$ of Okay \cite{Okay2015}), for all finite $p$-groups of nilpotency class $c < p$ (Theorem~\ref{thm:baer-lazard}), and for the $l$-part of every finite group whose Sylow $l$-subgroups satisfy the common-central-intersection hypothesis with $|S| \mid |\widehat{S}|$ (Theorem~\ref{thm:sylow}, giving the exact gluing formula $|\widehat{G}[l^{\infty}]| = r(h/r)^{N_l(G)}$). Theorem~\ref{thm:extraspecial} determines the exact abelian group structure and rigidity $|\widehat{G}| = |G| = p^{2m+1}$ for all extraspecial groups of rank $m \ge 2$ and gives a uniform analytical proof of $|\widehat{G}| = p^{p+2}$ for all extraspecial groups of rank $m = 1$. Together with Alon's established families ($S_n$, $A_n$, $\mathrm{GL}(2,q)$, and $U(n,\Fq)$ for $p \ge n$), Alon's conjecture in full generality remains open for groups outside both sets of results, notably for $2$-groups of nilpotency class at least $3$ (other than those covered above) and general non-nilpotent groups without central-intersection Sylow subgroups.
 
 \appendix
 
 \section{Reproducibility and Artifact Integrity}\label{app:repro}
 
-All code, exact data certificates, Lean~4.36.0 sources, and integrity checksums are archived under the MIT license at GitHub in \texttt{lluiseriksson/\allowbreak alon-semicharacters-nilpotent}. Every verification step runs deterministically from a clean checkout using the following commands:
+All code, exact data certificates, Lean~4.36.0 sources, pinned Python dependencies (\texttt{requirements.txt}: \texttt{sympy==1.14.0}, \texttt{mpmath==1.3.0}, \texttt{pytest==9.2.0}), and integrity checksums are archived under the MIT license at GitHub in \texttt{lluiseriksson/\allowbreak alon-semicharacters-nilpotent}. From a clean checkout of the archived release with the pinned dependencies installed, every verification step runs deterministically via:
 \begin{verbatim}
+pip install -r requirements.txt
 python3 scripts/check_zero_float.py scripts/verify_zero_float.py
 python3 scripts/verify_zero_float.py
 python3 scripts/hp_check.py
 pytest -W error -v
+cd lean && lake build && lake env lean AuditAxioms.lean > audit_output.txt 2>&1
+lake env leanchecker --fresh AlonSemicharacters && cd ..
 python3 scripts/check_tex_parity.py
 sha256sum -c SHA256SUMS
-cd lean && lake build && lake env lean AuditAxioms.lean && \
-    lake env leanchecker --fresh AlonSemicharacters
 \end{verbatim}
-All files use LF line endings enforced via \texttt{.gitattributes}.
+All text files use LF line endings enforced via \texttt{.gitattributes}.
 
 \begin{thebibliography}{9}
 
 \bibitem{Alon2015}
 G.~Alon, \emph{Semicharacters of groups}, Comm.\ Algebra \textbf{43} (2015), no.~5, 1771--1783 (arXiv:1112.6125v4).
 
+\bibitem{Baer1938}
+R.~Baer, \emph{Groups with abelian central quotient group}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{44} (1938), 357--386.
+
+\bibitem{Delfosse2017}
+N.~Delfosse, C.~Okay, J.~Bermejo-Vega, D.~E.~Browne, and R.~Raussendorf, \emph{Equivalence between contextuality and negativity of the Wigner function for qudits}, New J.\ Phys.\ \textbf{19} (2017), 123024.
+
+\bibitem{Gorenstein1980}
+D.~Gorenstein, \emph{Finite Groups}, 2nd ed., Chelsea Publishing, New York, 1980.
+
 \bibitem{Khukhro1998}
 E.~I.~Khukhro, \emph{$p$-Automorphisms of Finite $p$-Groups}, London Mathematical Society Lecture Note Series, vol.~246, Cambridge University Press, 1998.
 
 \bibitem{Lazard1954}
 M.~Lazard, \emph{Sur les groupes nilpotents et les anneaux de Lie}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (3) \textbf{71} (1954), 101--190.
+
+\bibitem{Okay2015}
+C.~Okay, \emph{Colimits of abelian groups}, J.\ Algebra \textbf{442} (2015), 1--12 (arXiv:1404.3781).
+
+\bibitem{OkaySheinbaum2021}
+C.~Okay and D.~Sheinbaum, \emph{Classifying space for quantum contextuality}, Ann.\ Henri Poincar\'e \textbf{22} (2021), 529--562 (arXiv:1905.07723).
 
 \end{thebibliography}
 

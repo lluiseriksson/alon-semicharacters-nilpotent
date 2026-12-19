@@ -66,3 +66,35 @@ def test_baer_circle_verified():
         cert = json.load(f)
     for name in ["3_+^{1+2}", "3_-^{1+2}", "5_+^{1+2}"]:
         assert cert["thm12_baer"][name]["abelian_verified"] is True
+
+
+def test_lcs_classes():
+    with open("data/certificates.json", "r", encoding="utf-8") as f:
+        cert = json.load(f)
+    lcs = cert["lcs_checks"]
+    assert lcs["U4_F2"]["nilpotency_class"] == 3
+    assert lcs["U4_F2"]["lcs_orders"] == [64, 8, 2, 1]
+    assert lcs["USp4_F3"]["nilpotency_class"] == 3
+    assert lcs["USp4_F3"]["lcs_orders"] == [81, 9, 3, 1]
+    assert lcs["USp4_F4"]["nilpotency_class"] == 2
+    assert lcs["USp4_F4"]["lcs_orders"] == [256, 16, 1]
+
+
+def test_sylow_intersection_certificates():
+    with open("data/certificates.json", "r", encoding="utf-8") as f:
+        cert = json.load(f)
+    sc = cert["sylow_checks"]
+    assert sc["SL2_F5_l2"]["sylow_count"] == 5
+    assert sc["SL2_F5_l2"]["uniform_intersection"] is True
+    assert sc["SL2_F5_l2"]["common_inter_order"] == 2
+    assert sc["SL2_F5_l2"]["nontrivial_inter_central"] is True
+    assert sc["SL2_F8_l2"]["sylow_count"] == 9
+    assert sc["SL2_F8_l2"]["uniform_intersection"] is True
+    assert sc["SL2_F8_l2"]["common_inter_order"] == 1
+    assert sc["GL3_F2_l2"]["sylow_count"] == 21
+    assert sc["GL3_F2_l2"]["inter_size_hist"] == {"1": 84, "2": 84, "4": 42}
+    assert sc["GL3_F2_l2"]["nontrivial_inter_central"] is False
+    assert sc["GL3_F2_l3"]["sylow_count"] == 28
+    assert sc["GL3_F2_l3"]["common_inter_order"] == 1
+    assert sc["GL3_F2_l7"]["sylow_count"] == 8
+    assert sc["GL3_F2_l7"]["common_inter_order"] == 1

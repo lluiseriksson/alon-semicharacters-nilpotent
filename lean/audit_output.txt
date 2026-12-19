@@ -1,0 +1,45 @@
+'AlonSemicharacters.AddAbGrp.odd_two_torsion_eq_zero' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.AddAbGrp.char2_c_eq_zero' does not depend on any axioms
+'AlonSemicharacters.AddAbGrp.symplectic_defect_step' does not depend on any axioms
+'AlonSemicharacters.AddAbGrp.bch_antisym_diff' does not depend on any axioms
+'AlonSemicharacters.thm11_split_cocycle_identity' does not depend on any axioms
+'AlonSemicharacters.thm11_nonsplit_carry_cancel' does not depend on any axioms
+'AlonSemicharacters.Grp.isSemichar_zero' does not depend on any axioms
+'AlonSemicharacters.Grp.isSemichar_add' does not depend on any axioms
+'AlonSemicharacters.Grp.isSemichar_neg' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.comm_mul_left' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.comm_mul_right' depends on axioms: [propext]
+'AlonSemicharacters.Class2Grp.comm_npow_left' depends on axioms: [propext]
+'AlonSemicharacters.Class2Grp.comm_npow_right' depends on axioms: [propext]
+'AlonSemicharacters.Class2Grp.isCocycleSemichar_isSemichar' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.isCocycleSemichar_zero' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.isCocycleSemichar_add' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.isCocycleSemichar_neg' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.cocycle_lambda_eq_on_comm' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.cocycle_lambda_eq_on_derived' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.baer_compat' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.baer_id_left' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.baer_id_right' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.baer_inv_left' does not depend on any axioms
+'AlonSemicharacters.Class2Grp.baer_comm' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.Class2Grp.baer_assoc' depends on axioms: [propext]
+'AlonSemicharacters.Class2Grp.baer_hom_is_semichar' does not depend on any axioms
+'AlonSemicharacters.char2_b_cross_expansion' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.d8_group_assoc_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonSemicharacters.d8_group_class2_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonSemicharacters.d8_thm11_cocycle_all_64' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.d8_is_semichar_all_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonSemicharacters.q8_group_assoc_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonSemicharacters.q8_group_class2_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonSemicharacters.q8_thm11_cocycle_all_64' depends on axioms: [propext]
+'AlonSemicharacters.q8_is_semichar_all_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonSemicharacters.extraspecial_2plus_Q_polar_all_256' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.extraspecial_2minus_Q_polar_all_256' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.extraspecial_2plus_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonSemicharacters.extraspecial_2minus_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonSemicharacters.extraspecial_order_exact' does not depend on any axioms
+'AlonSemicharacters.sylow_ti_divisibility' depends on axioms: [propext]
+'AlonSemicharacters.sylow_central_index_formula' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.sylow_exact_gluing_divides' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.d8_isCocycleSemichar_nontrivial' depends on axioms: [propext, Quot.sound]
+'AlonSemicharacters.census_divisibility_cert' does not depend on any axioms

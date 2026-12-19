@@ -1,5 +1,33 @@
 {
   "author": "Lluis Eriksson",
+  "lcs_checks": {
+    "U4_F2": {
+      "lcs_orders": [
+        64,
+        8,
+        2,
+        1
+      ],
+      "nilpotency_class": 3
+    },
+    "USp4_F3": {
+      "lcs_orders": [
+        81,
+        9,
+        3,
+        1
+      ],
+      "nilpotency_class": 3
+    },
+    "USp4_F4": {
+      "lcs_orders": [
+        256,
+        16,
+        1
+      ],
+      "nilpotency_class": 2
+    }
+  },
   "snf_table": {
     "2_+^{1+4}_l2": {
       "a_size": 32,
@@ -498,6 +526,75 @@
       "l": 2,
       "ratio_int": 16,
       "semichar_l_order": 1024
+    }
+  },
+  "sylow_checks": {
+    "GL3_F2_l2": {
+      "common_inter_order": null,
+      "group_order": 168,
+      "inter_size_hist": {
+        "1": 84,
+        "2": 84,
+        "4": 42
+      },
+      "l": 2,
+      "nontrivial_inter_central": false,
+      "pair_count": 210,
+      "sylow_count": 21,
+      "sylow_order": 8,
+      "uniform_intersection": false
+    },
+    "GL3_F2_l3": {
+      "common_inter_order": 1,
+      "group_order": 168,
+      "inter_size_hist": {
+        "1": 378
+      },
+      "l": 3,
+      "nontrivial_inter_central": true,
+      "pair_count": 378,
+      "sylow_count": 28,
+      "sylow_order": 3,
+      "uniform_intersection": true
+    },
+    "GL3_F2_l7": {
+      "common_inter_order": 1,
+      "group_order": 168,
+      "inter_size_hist": {
+        "1": 28
+      },
+      "l": 7,
+      "nontrivial_inter_central": true,
+      "pair_count": 28,
+      "sylow_count": 8,
+      "sylow_order": 7,
+      "uniform_intersection": true
+    },
+    "SL2_F5_l2": {
+      "common_inter_order": 2,
+      "group_order": 120,
+      "inter_size_hist": {
+        "2": 10
+      },
+      "l": 2,
+      "nontrivial_inter_central": true,
+      "pair_count": 10,
+      "sylow_count": 5,
+      "sylow_order": 8,
+      "uniform_intersection": true
+    },
+    "SL2_F8_l2": {
+      "common_inter_order": 1,
+      "group_order": 504,
+      "inter_size_hist": {
+        "1": 36
+      },
+      "l": 2,
+      "nontrivial_inter_central": true,
+      "pair_count": 36,
+      "sylow_count": 9,
+      "sylow_order": 8,
+      "uniform_intersection": true
     }
   },
   "thm11_cocycle": {

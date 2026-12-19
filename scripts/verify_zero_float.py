@@ -567,8 +567,129 @@ def check_char2_b_identity(b_fn, m):
     return cnt
 
 
+def subgroup_closure(gens, mul, e):
+    sub = {e}
+    frontier = [e]
+    while frontier:
+        cur = frontier.pop()
+        for g in gens:
+            nxt = mul(cur, g)
+            if nxt not in sub:
+                sub.add(nxt)
+                frontier.append(nxt)
+    return frozenset(sub)
+
+
+def lower_central_series_orders(elems, mul, inv, e):
+    def comm(a, b):
+        return mul(mul(inv[a], inv[b]), mul(a, b))
+
+    cur = frozenset(elems)
+    orders = [len(cur)]
+    while len(cur) > 1:
+        gens = set()
+        for g in elems:
+            for h in cur:
+                c = comm(g, h)
+                if c != e:
+                    gens.add(c)
+        if not gens:
+            nxt = frozenset({e})
+        else:
+            nxt = subgroup_closure(list(gens), mul, e)
+        orders.append(len(nxt))
+        if len(nxt) == len(cur):
+            break
+        cur = nxt
+    nilp_class = len(orders) - 1 if orders[-1] == 1 else -1
+    return {"lcs_orders": orders, "nilpotency_class": nilp_class}
+
+
+def sylow_intersection_stats(elems, mul, inv, e, l):
+    syl_ord = l_part(len(elems), l)
+    l_elems = []
+    for g in elems:
+        o = group_order_elem(g, mul, e)
+        t = o
+        while t % l == 0:
+            t //= l
+        if t == 1:
+            l_elems.append(g)
+    # Find one Sylow l-subgroup deterministically by growing an l-subgroup via normalizer
+    def normalizer_l(sub):
+        res = []
+        for g in l_elems:
+            gi = inv[g]
+            if all(mul(mul(g, h), gi) in sub for h in sub):
+                res.append(g)
+        return res
+
+    S = frozenset({e})
+    while len(S) < syl_ord:
+        norm = normalizer_l(S)
+        added = False
+        for g in norm:
+            if g not in S:
+                cand = subgroup_closure(list(S) + [g], mul, e)
+                if len(cand) > len(S) and l_part(len(cand), l) == len(cand):
+                    S = cand
+                    added = True
+                    break
+        assert added, "failed to extend Sylow subgroup"
+    # Generate all conjugates of S in G
+    syls = {S}
+    queue = [S]
+    while queue:
+        cur = queue.pop()
+        for g in elems:
+            gi = inv[g]
+            conj = frozenset(mul(mul(g, h), gi) for h in cur)
+            if conj not in syls:
+                syls.add(conj)
+                queue.append(conj)
+    syl_list = sorted(syls, key=lambda s: tuple(sorted(s)))
+    n_syl = len(syl_list)
+    hist = {}
+    nontrivial_all_central = True
+    common_inter = None
+    uniform_inter = True
+    for i in range(n_syl):
+        for j in range(i + 1, n_syl):
+            inter = syl_list[i] & syl_list[j]
+            k = len(inter)
+            hist[str(k)] = hist.get(str(k), 0) + 1
+            if common_inter is None:
+                common_inter = inter
+            elif inter != common_inter:
+                uniform_inter = False
+            if k > 1:
+                for x in inter:
+                    for y in syl_list[i]:
+                        if mul(x, y) != mul(y, x):
+                            nontrivial_all_central = False
+    return {
+        "l": l,
+        "group_order": len(elems),
+        "sylow_order": syl_ord,
+        "sylow_count": n_syl,
+        "pair_count": n_syl * (n_syl - 1) // 2,
+        "inter_size_hist": dict(sorted(hist.items(), key=lambda kv: int(kv[0]))),
+        "uniform_intersection": uniform_inter,
+        "common_inter_order": len(common_inter) if uniform_inter and common_inter is not None else None,
+        "nontrivial_inter_central": nontrivial_all_central,
+    }
+
+
 def main():
-    cert = {"author": "Lluis Eriksson", "thm11_cocycle": {}, "thm12_baer": {}, "thm13_extraspecial": {}, "snf_table": {}}
+    cert = {
+        "author": "Lluis Eriksson",
+        "thm11_cocycle": {},
+        "thm12_baer": {},
+        "thm13_extraspecial": {},
+        "lcs_checks": {},
+        "sylow_checks": {},
+        "snf_table": {},
+    }
 
     D8, mD, eD, gD, ZD, lD, zD = make_D8()
     invD = verify_group_axioms(D8, mD, eD, True)
@@ -643,10 +764,16 @@ def main():
     )
 
     U4_2, mU4_2, eU4_2 = make_U_mod_p(4, 2)
+    invU4_2 = group_inv_map(U4_2, mU4_2, eU4_2)
+    cert["lcs_checks"]["U4_F2"] = lower_central_series_orders(U4_2, mU4_2, invU4_2, eU4_2)
     cert["snf_table"]["U4_F2_l2"] = semichar_l_part_snf(U4_2, mU4_2, eU4_2, 2)
     Sp4_3, mSp4_3, eSp4_3 = make_sylow3_sp4_f3()
+    invSp4_3 = group_inv_map(Sp4_3, mSp4_3, eSp4_3)
+    cert["lcs_checks"]["USp4_F3"] = lower_central_series_orders(Sp4_3, mSp4_3, invSp4_3, eSp4_3)
     cert["snf_table"]["USp4_F3_l3"] = semichar_l_part_snf(Sp4_3, mSp4_3, eSp4_3, 3)
     Sp4_4, mSp4_4, eSp4_4 = make_sylow2_sp4_f4()
+    invSp4_4 = group_inv_map(Sp4_4, mSp4_4, eSp4_4)
+    cert["lcs_checks"]["USp4_F4"] = lower_central_series_orders(Sp4_4, mSp4_4, invSp4_4, eSp4_4)
     cert["snf_table"]["USp4_F4_l2"] = semichar_l_part_snf(Sp4_4, mSp4_4, eSp4_4, 2)
     W24, mW24, eW24 = make_wreath([0, 1], lambda a, b: a ^ b, 0, 4)
     cert["snf_table"]["C2_wr_C4_l2"] = semichar_l_part_snf(W24, mW24, eW24, 2)
@@ -654,12 +781,19 @@ def main():
     cert["snf_table"]["C3_wr_C3_l3"] = semichar_l_part_snf(W33, mW33, eW33, 3)
 
     GL32, mGL32, eGL32 = make_gl3_f2()
+    invGL32 = group_inv_map(GL32, mGL32, eGL32)
     for l in [2, 3, 7]:
+        cert["sylow_checks"][f"GL3_F2_l{l}"] = sylow_intersection_stats(GL32, mGL32, invGL32, eGL32, l)
         cert["snf_table"][f"GL3_F2_l{l}"] = semichar_l_part_snf(GL32, mGL32, eGL32, l)
     for p in [5, 7]:
         SLp, mSLp, eSLp = make_sl2_p(p)
+        if p == 5:
+            invSL5 = group_inv_map(SLp, mSLp, eSLp)
+            cert["sylow_checks"]["SL2_F5_l2"] = sylow_intersection_stats(SLp, mSLp, invSL5, eSLp, 2)
         cert["snf_table"][f"SL2_F{p}_l2"] = semichar_l_part_snf(SLp, mSLp, eSLp, 2)
     SL8, mSL8, eSL8 = make_sl2_f8()
+    invSL8 = group_inv_map(SL8, mSL8, eSL8)
+    cert["sylow_checks"]["SL2_F8_l2"] = sylow_intersection_stats(SL8, mSL8, invSL8, eSL8, 2)
     cert["snf_table"]["SL2_F8_l2"] = semichar_l_part_snf(SL8, mSL8, eSL8, 2)
 
     os.makedirs("data", exist_ok=True)

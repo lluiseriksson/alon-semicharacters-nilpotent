@@ -399,9 +399,18 @@ theorem comm_inv_right (a b : G) :
   apply G2.mul_left_cancel (a := G2.comm a b)
   rw [← G2.comm_mul_right, G2.mul_inv_cancel, G2.comm_one_right, G2.mul_inv_cancel]
 
-/-- The cocycle semicharacter subgroup H(G) from Theorem 1.1. -/
+/-- The derived subgroup G' = [G, G] generated inductively by all commutators. -/
+inductive InDerived : G → Prop
+  | one : InDerived G2.one
+  | comm (g h : G) : InDerived (G2.comm g h)
+  | mul {x y : G} : InDerived x → InDerived y → InDerived (G2.mul x y)
+  | inv {x : G} : InDerived x → InDerived (G2.inv x)
+
+/-- The cocycle semicharacter subgroup H(G) from Theorem 1.1:
+    lam is required to be a homomorphism ONLY on the derived subgroup G' = [G, G]
+    (InDerived), NOT on all of G, so nontrivial cocycles with lam([g,h]) ≠ 0 are admitted. -/
 def IsCocycleSemichar {A : Type v} (M : AddAbGrp A) (f : G → A) (lam : G → A) : Prop :=
-  (∀ x y, lam (G2.mul x y) = M.add (lam x) (lam y)) ∧
+  (∀ {x y}, G2.InDerived x → G2.InDerived y → lam (G2.mul x y) = M.add (lam x) (lam y)) ∧
   (∀ g h, f (G2.mul g h) = M.add (M.add (f g) (f h)) (lam (G2.comm g h)))
 
 theorem isCocycleSemichar_isSemichar {A : Type v} (M : AddAbGrp A) {f lam : G → A}
@@ -409,7 +418,7 @@ theorem isCocycleSemichar_isSemichar {A : Type v} (M : AddAbGrp A) {f lam : G �
   intro a b hcomm
   have hc : G2.comm a b = G2.one := (G2.comm_eq_one_iff a b).mpr hcomm
   have hlam1 : lam G2.one = M.zero := by
-    have h := hf.1 G2.one G2.one
+    have h := hf.1 InDerived.one InDerived.one
     rw [G2.one_mul] at h
     exact (M.add_left_cancel (a := lam G2.one) (by rw [M.add_zero, ← h])).symm
   rw [hf.2 a b, hc, hlam1, M.add_zero]
@@ -422,17 +431,44 @@ theorem isCocycleSemichar_add {A : Type v} (M : AddAbGrp A) {f1 f2 l1 l2 : G →
     (h1 : G2.IsCocycleSemichar M f1 l1) (h2 : G2.IsCocycleSemichar M f2 l2) :
     G2.IsCocycleSemichar M (fun x => M.add (f1 x) (f2 x)) (fun x => M.add (l1 x) (l2 x)) := by
   constructor
-  · intro x y; dsimp only; rw [h1.1 x y, h2.1 x y, M.add_add_add_comm]
+  · intro x y hx hy; dsimp only; rw [h1.1 hx hy, h2.1 hx hy, M.add_add_add_comm]
   · intro g h; dsimp only
     rw [h1.2 g h, h2.2 g h]
     rw [M.add_add_add_comm (M.add (f1 g) (f1 h)) (l1 (G2.comm g h))
         (M.add (f2 g) (f2 h)) (l2 (G2.comm g h))]
     rw [M.add_add_add_comm (f1 g) (f1 h) (f2 g) (f2 h)]
 
+theorem isCocycleSemichar_neg {A : Type v} (M : AddAbGrp A) {f l : G → A}
+    (h : G2.IsCocycleSemichar M f l) :
+    G2.IsCocycleSemichar M (fun x => M.neg (f x)) (fun x => M.neg (l x)) := by
+  constructor
+  · intro x y hx hy; dsimp only; rw [h.1 hx hy, M.neg_add]
+  · intro g h'; dsimp only; rw [h.2 g h', M.neg_add, M.neg_add]
+
 theorem cocycle_lambda_eq_on_comm {A : Type v} (M : AddAbGrp A) {f l1 l2 : G → A}
     (h1 : G2.IsCocycleSemichar M f l1) (h2 : G2.IsCocycleSemichar M f l2) (g h : G) :
     l1 (G2.comm g h) = l2 (G2.comm g h) :=
   M.add_left_cancel (by rw [← h1.2 g h, ← h2.2 g h])
+
+theorem cocycle_lambda_eq_on_derived {A : Type v} (M : AddAbGrp A) {f l1 l2 : G → A}
+    (h1 : G2.IsCocycleSemichar M f l1) (h2 : G2.IsCocycleSemichar M f l2)
+    {x : G} (hx : G2.InDerived x) : l1 x = l2 x := by
+  have h1_one : l1 G2.one = M.zero := by
+    have t := h1.1 InDerived.one InDerived.one
+    rw [G2.one_mul] at t
+    exact (M.add_left_cancel (a := l1 G2.one) (by rw [M.add_zero, ← t])).symm
+  have h2_one : l2 G2.one = M.zero := by
+    have t := h2.1 InDerived.one InDerived.one
+    rw [G2.one_mul] at t
+    exact (M.add_left_cancel (a := l2 G2.one) (by rw [M.add_zero, ← t])).symm
+  induction hx with
+  | one => rw [h1_one, h2_one]
+  | comm g h => exact G2.cocycle_lambda_eq_on_comm M h1 h2 g h
+  | mul hx hy ihx ihy => rw [h1.1 hx hy, h2.1 hx hy, ihx, ihy]
+  | inv hx ihx =>
+    apply M.add_left_cancel (a := l1 _)
+    rw [← h1.1 hx (InDerived.inv hx), G2.mul_inv_cancel, h1_one,
+        ihx, ← h2.1 hx (InDerived.inv hx), G2.mul_inv_cancel, h2_one]
 
 /-! ### Theorem 1.2(a): Baer Circle Group (Full Abelian Group Verification) -/
 
@@ -688,6 +724,43 @@ theorem sylow_central_index_formula (k s n : Nat) (h : k ≤ s * (n - 1)) (hn : 
     rw [this, show n - 1 + 1 = n by omega]
   have hle : k + s ≤ s * n := by omega
   exact Nat.mod_eq_zero_of_dvd (Nat.pow_dvd_pow 2 hle)
+
+theorem sylow_exact_gluing_divides {s k h r n : Nat}
+    (hs : s ∣ h) (hr : r ∣ k) (hk : k ∣ s) (hrpos : 0 < r) (hkpos : 0 < k) (hn : 1 ≤ n) :
+    s * (s / k) ^ (n - 1) ∣ r * (h / r) ^ n := by
+  rcases hs with ⟨a, rfl⟩
+  rcases hr with ⟨b, rfl⟩
+  rcases hk with ⟨q, hq⟩
+  have hsk : s / (r * b) = q := by
+    have hq' : s = q * (r * b) := by rw [hq, Nat.mul_comm]
+    rw [hq', Nat.mul_div_cancel _ hkpos]
+  have hhr : (s * a) / r = b * q * a := by
+    have h1 : s * a = (b * q * a) * r := by
+      rw [hq]
+      simp only [Nat.mul_left_comm, Nat.mul_comm]
+    rw [h1, Nat.mul_div_cancel _ hrpos]
+  rw [hsk, hhr]
+  have hrhs : r * (b * q * a) ^ n = (r * (b * q * a)) * (b * q * a) ^ (n - 1) := by
+    cases n with
+    | zero => omega
+    | succ m =>
+      simp only [Nat.add_sub_cancel, Nat.pow_succ]
+      simp only [Nat.mul_assoc, Nat.mul_comm]
+  rw [hrhs]
+  have hfac1 : s * a = r * (b * q * a) := by
+    rw [hq]
+    simp only [Nat.mul_left_comm, Nat.mul_comm]
+  have h1 : s ∣ r * (b * q * a) := ⟨a, hfac1.symm⟩
+  have h2 : q ^ (n - 1) ∣ (b * q * a) ^ (n - 1) := by
+    have : b * q * a = q * (b * a) := by
+      simp only [Nat.mul_left_comm, Nat.mul_comm]
+    rw [this, Nat.mul_pow]
+    exact Nat.dvd_mul_right _ _
+  exact Nat.mul_dvd_mul h1 h2
+
+theorem d8_isCocycleSemichar_nontrivial :
+    d8Lam (d8Comm (⟨1, by omega⟩, false) (⟨0, by omega⟩, true)) = 1 := by
+  decide
 
 theorem census_divisibility_cert :
     (16 % 8 = 0) ∧
